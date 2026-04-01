@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENSAM 2026 — Programme de Révision Intensif</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --bg: #06080f;
+  --surface: #0c1018;
+  --card: #101520;
+  --card2: #131822;
+  --border: #1e2a3a;
+  --border2: #2a3a50;
+  --accent: #e8c84a;
+  --accent-dim: #7a6820;
+  --accent-glow: rgba(232,200,74,.12);
+  --accent-glow2: rgba(232,200,74,.06);
+  --blue: #4a8ff0;
+  --orange: #f07840;
+  --green: #42c87a;
+  --purple: #8a70e8;
+  --pink: #e05880;
+  --red: #e84040;
+  --text: #dde4f0;
+  --text2: #7a8fa8;
+  --text3: #3a4e68;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --r: 8px;
+  --transition: all 0.2s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--sans);font-size:14px;line-height:1.6;
+  min-height:100vh;overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(232,200,74,.05) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 0% 100%, rgba(74,143,240,.04) 0%, transparent 50%);
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── HEADER ── */
+.header{
+  padding:2rem 2.5rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.header::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.4;
+}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand-name{
+  font-family:var(--serif);font-size:1.6rem;font-weight:700;
+  color:var(--text);letter-spacing:-.02em;
+  display:flex;align-items:baseline;gap:10px;
+}
+.brand-name .ensam{color:var(--accent);font-style:italic}
+.brand-sub{font-size:12px;color:var(--text2);font-weight:300;letter-spacing:.06em;text-transform:uppercase}
+.header-right{display:flex;align-items:center;gap:2rem}
+.countdown{display:flex;align-items:center;gap:1rem}
+.cdt-block{text-align:center}
+.cdt-num{font-family:var(--mono);font-size:2rem;font-weight:500;color:var(--accent);line-height:1;filter:drop-shadow(0 0 8px rgba(232,200,74,.5))}
+.cdt-lbl{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+.cdt-sep{font-size:1.5rem;color:var(--border2);margin-bottom:12px;font-family:var(--mono)}
+.concours-date{
+  text-align:right;padding:8px 14px;background:rgba(232,200,74,.06);
+  border:1px solid var(--accent-dim);border-radius:6px;
+}
+.concours-date .label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em}
+.concours-date .date{font-family:var(--serif);font-size:1rem;color:var(--accent);font-style:italic}
+
+/* ── NAV ── */
+.nav-wrap{
+  padding:0 2.5rem;border-bottom:1px solid var(--border);
+  display:flex;overflow-x:auto;gap:0;
+}
+.nav-wrap::-webkit-scrollbar{display:none}
+.nav-btn{
+  padding:.9rem 1.25rem;border:none;background:none;cursor:pointer;
+  font-family:var(--sans);font-size:13px;font-weight:400;color:var(--text2);
+  border-bottom:2px solid transparent;white-space:nowrap;transition:var(--transition);
+  letter-spacing:.02em;
+}
+.nav-btn:hover{color:var(--text)}
+.nav-btn.on{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ── CONTENT ── */
+.content{padding:2rem 2.5rem;max-width:1400px}
+.tab{display:none}.tab.on{display:block}
+
+/* ── CARDS ── */
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.5rem;margin-bottom:1.25rem;
+  transition:var(--transition);
+}
+.card:hover{border-color:var(--border2)}
+.card-accent{border-color:var(--accent-dim);background:linear-gradient(135deg,var(--card),rgba(232,200,74,.03))}
+
+/* ── GRIDS ── */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.5rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:1.25rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-bottom:1.25rem}
+@media(max-width:1100px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* ── METRIC CARDS ── */
+.mc{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.25rem;text-align:center;
+  transition:var(--transition);position:relative;overflow:hidden;
+}
+.mc::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--mc-color,var(--accent)),transparent);
+  opacity:.6;
+}
+.mc-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.mc-value{font-family:var(--mono);font-size:2rem;font-weight:500;color:var(--mc-color,var(--accent))}
+.mc-sub{font-size:11px;color:var(--text3);margin-top:4px}
+
+/* ── SECTION TITLES ── */
+.stitle{font-family:var(--serif);font-size:1.1rem;color:var(--text);font-weight:400;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.stitle .hl{color:var(--accent);font-style:italic}
+.gold-bar{width:32px;height:2px;background:var(--accent);border-radius:2px;margin-bottom:1.25rem;opacity:.8}
+
+/* ── PROGRESS BARS ── */
+.pb-row{margin-bottom:.8rem}
+.pb-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.pb-label{font-size:13px;display:flex;align-items:center;gap:7px}
+.pb-dot{width:8px;height:8px;border-radius:50%}
+.pb-val{font-family:var(--mono);font-size:11px;color:var(--text2)}
+.pb-track{background:var(--surface);border-radius:4px;height:5px;overflow:hidden;border:1px solid var(--border)}
+.pb-fill{height:100%;border-radius:4px;transition:width .5s ease}
+
+/* ── MASTERY ROWS ── */
+.mastery-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.mastery-row:last-child{border-bottom:none}
+.ch-name-wrap{flex:1;min-width:0}
+.ch-name{font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-meta{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+.ms-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.ms-label{font-family:var(--mono);font-size:10px;text-align:right;min-width:80px;transition:color .2s}
+.ms-seg{display:flex;gap:2px}
+.ms-btn{
+  padding:4px 7px;border-radius:4px;cursor:pointer;
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  border:1px solid var(--border2);background:var(--surface);color:var(--text3);
+  transition:all .15s;white-space:nowrap;
+}
+.ms-btn:hover{background:var(--border)}
+.ms-btn.lv-0  {background:rgba(58,78,104,.3);border-color:#3a4e68;color:#7a8fa8}
+.ms-btn.lv-25 {background:rgba(74,143,240,.2);border-color:#4a8ff0;color:#8abcff}
+.ms-btn.lv-50 {background:rgba(240,120,64,.2);border-color:#f07840;color:#ffb090}
+.ms-btn.lv-75 {background:rgba(66,200,122,.2);border-color:#42c87a;color:#80e8a8}
+.ms-btn.lv-100{background:rgba(232,200,74,.2);border-color:var(--accent);color:var(--accent)}
+.m-bar-wrap{width:70px;height:4px;background:var(--border);border-radius:3px;overflow:hidden;flex-shrink:0}
+.m-bar-fill{height:100%;border-radius:3px;transition:width .4s,background .4s}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+.b-red{background:rgba(232,64,64,.12);color:#f08080;border:1px solid rgba(232,64,64,.3)}
+.b-orange{background:rgba(240,120,64,.1);color:#f0a070;border:1px solid rgba(240,120,64,.3)}
+.b-green{background:rgba(66,200,122,.1);color:#70d898;border:1px solid rgba(66,200,122,.3)}
+.b-gold{background:rgba(232,200,74,.1);color:var(--accent);border:1px solid rgba(232,200,74,.3)}
+.b-ghost{background:var(--surface);color:var(--text2);border:1px solid var(--border)}
+.b-blue{background:rgba(74,143,240,.1);color:#8abcff;border:1px solid rgba(74,143,240,.3)}
+
+/* ── FILTER BUTTONS ── */
+.fb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.875rem}
+.f-btn{
+  padding:5px 12px;border:1px solid var(--border);border-radius:20px;
+  background:none;cursor:pointer;font-size:12px;color:var(--text2);
+  font-family:var(--sans);transition:all .2s;
+}
+.f-btn:hover{border-color:var(--border2);color:var(--text)}
+.f-btn.on{background:var(--accent-glow);color:var(--accent);border-color:var(--accent-dim)}
+
+/* ── TABLES ── */
+.ft{width:100%;border-collapse:collapse;font-size:13px}
+.ft th{padding:8px 12px;text-align:left;font-weight:500;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.ft td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.ft tr:last-child td{border-bottom:none}
+.ft tr:hover td{background:rgba(255,255,255,.015)}
+
+/* ── WEEKLY CARDS ── */
+.wk-card{border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.wk-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.wk-s1::before{background:var(--blue)}
+.wk-s2::before{background:var(--orange)}
+.wk-s3::before{background:var(--green)}
+.wk-s4::before{background:var(--accent)}
+.wk-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:1rem}
+.wk-title{font-family:var(--serif);font-size:1rem;color:var(--text);font-weight:700}
+.wk-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.t-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.t-row:last-child{border-bottom:none}
+.t-subj{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--text3);width:62px;flex-shrink:0;padding-top:2px;text-transform:uppercase}
+.t-name{flex:1;color:var(--text);line-height:1.5}
+.t-h{color:var(--accent);font-family:var(--mono);font-size:11px;white-space:nowrap}
+
+/* ── DAILY ── */
+.day-selector-wrap{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.day-sel-arrows{display:flex;gap:.5rem;align-items:center}
+.day-arrow{
+  background:none;border:1px solid var(--border);border-radius:6px;
+  color:var(--text2);padding:5px 14px;cursor:pointer;font-size:13px;
+  transition:var(--transition);font-family:var(--sans);
+}
+.day-arrow:hover{border-color:var(--border2);color:var(--text)}
+.day-arrow:disabled{opacity:.3;cursor:default}
+.today-badge{font-size:11px;background:var(--accent-glow);color:var(--accent);border:1px solid var(--accent-dim);border-radius:20px;padding:3px 10px;font-family:var(--mono)}
+.day-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem}
+.day-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.day-title{font-family:var(--serif);font-size:1.2rem;color:var(--text);font-weight:700}
+.day-subtitle{font-size:12px;color:var(--text2);margin-top:4px}
+.day-progress-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.day-progress-bar{width:160px;height:6px;background:var(--surface);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.day-progress-fill{height:100%;border-radius:4px;background:var(--accent);transition:width .4s ease}
+.day-progress-lbl{font-family:var(--mono);font-size:11px;color:var(--text2)}
+.task-item{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity .2s;border-radius:4px}
+.task-item:last-child{border-bottom:none}
+.task-item:hover{opacity:.85}
+.task-cb{width:20px;height:20px;border:2px solid var(--border2);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;background:var(--surface);margin-top:1px}
+.task-cb.checked{background:var(--green);border-color:var(--green)}
+.task-cb.checked::after{content:'✓';color:#000;font-size:12px;font-weight:700}
+.task-info{flex:1;min-width:0}
+.task-name{font-size:13px;color:var(--text);transition:color .2s;line-height:1.5}
+.task-name.done{color:var(--text3);text-decoration:line-through}
+.task-desc{font-size:12px;color:var(--text2);margin-top:3px;line-height:1.5}
+.task-desc.done{color:var(--text3)}
+.task-meta{font-size:11px;color:var(--text3);margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.task-h{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap;flex-shrink:0;padding-top:2px}
+.task-subj{font-family:var(--mono);font-size:10px;font-weight:500;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.day-complete-banner{
+  background:rgba(66,200,122,.08);border:1px solid rgba(66,200,122,.3);
+  border-radius:var(--r);padding:.875rem 1.25rem;margin-bottom:1rem;
+  font-size:13px;color:var(--green);display:flex;align-items:center;gap:.75rem;
+}
+.week-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+
+/* ── TIPS SECTION ── */
+.tip-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--r);padding:1rem 1.25rem;margin-top:.75rem;font-size:13px;color:var(--text2);line-height:1.7}
+.tip-box strong{color:var(--accent)}
+
+/* ── ALERTS ── */
+.alert{border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1rem;font-size:13px;line-height:1.6}
+.alert-gold{background:rgba(232,200,74,.06);border:1px solid rgba(232,200,74,.25);color:#c8b870}
+.alert-blue{background:rgba(74,143,240,.06);border:1px solid rgba(74,143,240,.2);color:#8aaed8}
+
+/* ── PROGRESSION CHART ── */
+.chart-wrap{position:relative;width:100%;height:260px}
+.chart-wrap-sm{position:relative;width:100%;height:200px}
+.donut-wrap{display:flex;align-items:center;gap:1.5rem;margin-bottom:1rem}
+.donut-svg{flex-shrink:0}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:1.25rem}
+.tl-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:var(--surface);position:absolute;left:-2rem;top:2px;flex-shrink:0}
+.tl-dot.done{background:var(--green);border-color:var(--green)}
+.tl-dot.active{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(232,200,74,.15)}
+.tl-content{padding-left:.5rem}
+.tl-title{font-size:13px;font-weight:500;color:var(--text)}
+.tl-sub{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* ── TOP PRIORITY LIST ── */
+.tp-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border)}
+.tp-row:last-child{border-bottom:none}
+.tp-name{flex:1;font-size:13px;color:var(--text);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ── RESET BTN ── */
+.reset-btn{background:none;border:1px solid var(--border);border-radius:4px;color:var(--text3);font-size:11px;padding:2px 8px;cursor:pointer;font-family:var(--sans);transition:all .2s}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+
+/* ── STRATEGY PHASES ── */
+.phase-row{display:flex;gap:0;margin-bottom:1.5rem;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.phase-block{flex:1;padding:1rem;text-align:center;border-right:1px solid var(--border);position:relative}
+.phase-block:last-child{border-right:none}
+.phase-num{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.25rem}
+.phase-title{font-family:var(--serif);font-size:.9rem;color:var(--text);font-weight:700;margin-bottom:.25rem}
+.phase-dates{font-size:10px;color:var(--text2)}
+.phase-bar{height:3px;width:100%;margin-top:.75rem;border-radius:2px}
+
+/* ── LEGEND ── */
+.ms-legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem;padding:1rem 1.25rem;background:var(--surface);border-radius:6px;border:1px solid var(--border)}
+.ms-litem{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.ms-swatch{width:28px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;font-weight:500}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:fadeUp .5s ease both}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="brand">
+    <div class="brand-name">Révisions <span class="ensam">ENSAM</span> 2026</div>
+    <div class="brand-sub">Programme intensif · Banque PT · 2 Avril → 27 Avril</div>
+  </div>
+  <div class="header-right">
+    <div class="countdown">
+      <div class="cdt-block"><div class="cdt-num" id="cdt-d">25</div><div class="cdt-lbl">Jours</div></div>
+      <div class="cdt-sep">:</div>
+      <div class="cdt-block"><div class="cdt-num" id="cdt-h">00</div><div class="cdt-lbl">Heures</div></div>
+      <div class="cdt-sep">:</div>
+      <div class="cdt-block"><div class="cdt-num" id="cdt-m">00</div><div class="cdt-lbl">Min</div></div>
+      <div class="cdt-sep">:</div>
+      <div class="cdt-block"><div class="cdt-num" id="cdt-s">00</div><div class="cdt-lbl">Sec</div></div>
+    </div>
+    <div class="concours-date">
+      <div class="label">Concours</div>
+      <div class="date">27 Avril 2026</div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <button class="nav-btn on" onclick="sw('dash')">📊 Tableau de bord</button>
+  <button class="nav-btn" onclick="sw('daily')">📅 Programme jour/jour</button>
+  <button class="nav-btn" onclick="sw('chap')">📚 Chapitres & Maîtrise</button>
+  <button class="nav-btn" onclick="sw('plan')">🗓 Planning 4 semaines</button>
+  <button class="nav-btn" onclick="sw('strat')">🎯 Stratégie ENSAM</button>
+  <button class="nav-btn" onclick="sw('coeff')">⚖️ Coefficients</button>
+</div>
+
+<div class="content">
+
+<!-- ════════════════════ DASHBOARD ════════════════════ -->
+<div id="tab-dash" class="tab on anim">
+  <div class="grid-4" id="metrics"></div>
+
+  <div class="phase-row" id="phases-row"></div>
+
+  <div class="grid-2">
+    <div class="card" id="subj-progress"></div>
+    <div id="top-priorities"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <div class="stitle">Progression <span class="hl">hebdomadaire</span></div>
+      <div class="chart-wrap-sm"><canvas id="week-chart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="gold-bar"></div>
+      <div class="stitle">Répartition <span class="hl">du temps prévu</span></div>
+      <div class="chart-wrap-sm"><canvas id="time-chart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="alert alert-gold">
+    <strong>💡 Stratégie clé :</strong> S1 = Fondamentaux haute priorité · S2 = Consolidation + premières annales · S3 = Spécialisation ENSAM · S4 = Blancs complets + fiches mémo.
+    Maths + Physique + SI = <strong>72% du score ENSAM</strong>. Priorité absolue.
+  </div>
+</div>
+
+<!-- ════════════════════ DAILY ════════════════════ -->
+<div id="tab-daily" class="tab anim">
+  <div class="alert alert-gold" style="margin-bottom:1.5rem">
+    <strong>📋 Programme jour par jour :</strong> ~7–8h de travail/jour · Coche chaque tâche terminée · Ta progression est sauvegardée automatiquement dans ton navigateur.
+  </div>
+  <div class="day-selector-wrap">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div id="daily-title" style="font-family:var(--serif);font-size:1.1rem;color:var(--text)"></div>
+      <span class="today-badge" id="today-badge" style="display:none">Aujourd'hui</span>
+    </div>
+    <div class="day-sel-arrows">
+      <button class="day-arrow" id="prev-day" onclick="goDay(-1)">← Préc.</button>
+      <button class="day-arrow" onclick="goToday()">Aujourd'hui</button>
+      <button class="day-arrow" id="next-day" onclick="goDay(1)">Suiv. →</button>
+    </div>
+  </div>
+  <div id="daily-content"></div>
+  <div style="margin-top:1.5rem">
+    <div class="card">
+      <div class="gold-bar"></div>
+      <div class="stitle">Vue d'ensemble — <span class="hl">26 jours</span></div>
+      <div id="daily-overview" style="margin-top:1rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ CHAPTERS ════════════════════ -->
+<div id="tab-chap" class="tab anim">
+  <div class="ms-legend">
+    <span style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;align-self:center;margin-right:4px">Niveaux :</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(58,78,104,.3);border:1px solid #3a4e68;color:#7a8fa8">0%</span>Non vu</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(74,143,240,.2);border:1px solid #4a8ff0;color:#8abcff">25%</span>Vu</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(240,120,64,.2);border:1px solid #f07840;color:#ffb090">50%</span>Compris</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(66,200,122,.2);border:1px solid #42c87a;color:#80e8a8">75%</span>Maîtrisé</span>
+    <span class="ms-litem"><span class="ms-swatch" style="background:rgba(232,200,74,.2);border:1px solid var(--accent);color:var(--accent)">100%</span>Expert</span>
+  </div>
+  <div class="fb" id="subj-filters"></div>
+  <div class="fb" id="prio-filters"></div>
+  <div style="font-size:12px;color:var(--text3);margin-bottom:1rem" id="chap-count"></div>
+  <div id="chap-list"></div>
+</div>
+
+<!-- ════════════════════ PLANNING ════════════════════ -->
+<div id="tab-plan" class="tab anim">
+  <div class="alert alert-blue"><strong>🎯 Objectif :</strong> ~7h/jour · 26 jours = ~180h totales. Annales dès la semaine 2. Minimum 2 concours blancs complets en S4.</div>
+  <div id="plan-content"></div>
+</div>
+
+<!-- ════════════════════ STRATÉGIE ENSAM ════════════════════ -->
+<div id="tab-strat" class="tab anim">
+  <div class="grid-2">
+    <div class="card card-accent">
+      <div class="gold-bar"></div>
+      <div class="stitle">Profil du <span class="hl">concours ENSAM</span></div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.7">
+        L'ENSAM (École Nationale Supérieure d'Arts et Métiers) est l'une des plus grandes écoles d'ingénieurs françaises.
+        Le concours Banque PT évalue sur 4 matières principales. Voici les spécificités à connaître pour maximiser ton score.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        <div class="tip-box"><strong>🔵 Mathématiques (coeff. 8)</strong><br>Algèbre linéaire, réduction d'endomorphismes et EDO constituent la colonne vertébrale. Les exercices ENSAM sont souvent longs et interconnectés — travaille la cohérence entre parties.</div>
+        <div class="tip-box"><strong>🟡 Physique (coeff. 8)</strong><br>Électromagnétisme et thermodynamique très présents. Les sujets ENSAM mêlent souvent théorie et applications industrielles — sois prêt à modéliser des systèmes réels.</div>
+        <div class="tip-box"><strong>🟢 Sciences Industrielles (coeff. 11)</strong><br>C'est le POINT FORT ENSAM — coefficient le plus élevé. Automatique, mécanique des mécanismes et RDM sont systématiques. Investis massivement ici.</div>
+        <div class="tip-box"><strong>🟣 Informatique (coeff. 4)</strong><br>Python orienté calcul numérique. Algorithmes de tri, structures de données, récursivité. Relativement accessible — vise l'excellence ici pour gratter des points.</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="gold-bar"></div>
+        <div class="stitle">Méthode de <span class="hl">travail optimale</span></div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot active"></div>
+            <div class="tl-content">
+              <div class="tl-title">🌅 7h30–8h00 · Réveil actif</div>
+              <div class="tl-sub">5 min de révision orale des formules-clés du jour précédent. Ne commence pas à froid.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">📖 8h00–10h00 · Session 1 : Cours + Méthode</div>
+              <div class="tl-sub">Comprendre le chapitre du jour, relire les démonstrations-clés, faire fiches en parallèle.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">⚡ 10h15–12h15 · Session 2 : Exercices ciblés</div>
+              <div class="tl-sub">3–5 exercices progressifs. Minuterie : 20 min par exercice puis correction immédiate.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">🍽 12h15–13h30 · Pause déjeuner</div>
+              <div class="tl-sub">Pause complète — pas d'écran de révision. Recharge cognitive essentielle.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">📐 13h30–15h30 · Session 3 : 2ème matière</div>
+              <div class="tl-sub">Même structure : cours puis exercices. Alterner les matières évite la saturation.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">🔩 15h45–17h45 · Session 4 : SI / Annales</div>
+              <div class="tl-sub">SI en priorité ou annales chronométrées dès S2. Simule les conditions réelles.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">🗒 18h00–19h00 · Session 5 : Matière courte</div>
+              <div class="tl-sub">Anglais, Français, Info ou révision légère. Consolidation du jour.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">📋 19h00–19h30 · Bilan du jour</div>
+              <div class="tl-sub">Mettre à jour ta maîtrise sur ce site. Lister les 3 points à revoir demain.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-content">
+              <div class="tl-title">😴 22h30 · Coucher impératif</div>
+              <div class="tl-sub">Le sommeil consolide la mémoire. 8h de sommeil = 20% de performance en plus.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="gold-bar"></div>
+        <div class="stitle">Erreurs à <span class="hl">éviter absolument</span></div>
+        <div style="display:flex;flex-direction:column;gap:.6rem;font-size:13px">
+          <div style="display:flex;gap:.75rem;color:var(--text2);padding:.5rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--red);flex-shrink:0">✕</span> Relire le cours sans faire d'exercices — la compréhension passive est une illusion</div>
+          <div style="display:flex;gap:.75rem;color:var(--text2);padding:.5rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--red);flex-shrink:0">✕</span> Sauter les corrections — c'est là que se fait 70% de l'apprentissage</div>
+          <div style="display:flex;gap:.75rem;color:var(--text2);padding:.5rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--red);flex-shrink:0">✕</span> Négliger SI pour se concentrer uniquement sur Maths/Physique</div>
+          <div style="display:flex;gap:.75rem;color:var(--text2);padding:.5rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--red);flex-shrink:0">✕</span> Faire les blancs en S3 — garde-les pour S4 intacte (vraie simulation)</div>
+          <div style="display:flex;gap:.75rem;color:var(--text2);padding:.5rem 0"><span style="color:var(--red);flex-shrink:0">✕</span> Travailler plus de 9h sans vraie pause — rendement nul après saturation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="gold-bar"></div>
+    <div class="stitle">Barème type <span class="hl">concours Banque PT — ENSAM</span></div>
+    <div style="overflow-x:auto"><table class="ft">
+      <thead><tr><th>Matière</th><th>Coeff. ENSAM</th><th>Durée épreuve</th><th>Format typique</th><th>Conseil clé</th></tr></thead>
+      <tbody>
+        <tr><td><span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4a8ff0"></span><strong>Mathématiques</strong></span></td><td style="font-family:var(--mono);color:var(--accent)">8</td><td>3h</td><td>3–4 parties indépendantes, 8–12 questions/partie</td><td style="font-size:12px;color:var(--text2)">Toujours lire tout le sujet avant de commencer</td></tr>
+        <tr><td><span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f07840"></span><strong>Physique</strong></span></td><td style="font-family:var(--mono);color:var(--accent)">8</td><td>3h</td><td>2–3 problèmes avec partie expérimentale souvent</td><td style="font-size:12px;color:var(--text2)">Ne jamais laisser blanc — toujours tenter un raisonnement</td></tr>
+        <tr><td><span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#42c87a"></span><strong>Sciences Industrielles</strong></span></td><td style="font-family:var(--mono);color:var(--accent)">11</td><td>4h</td><td>Dossier technique + questions progressives</td><td style="font-size:12px;color:var(--text2)">Maîtriser le dossier technique AVANT de répondre</td></tr>
+        <tr><td><span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#8a70e8"></span><strong>Informatique</strong></span></td><td style="font-family:var(--mono);color:var(--accent)">4</td><td>2h</td><td>Python + questions théoriques sur algo/complexité</td><td style="font-size:12px;color:var(--text2)">Tester mentalement ton code sur l'exemple donné</td></tr>
+        <tr><td><span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e05880"></span><strong>Français / LV</strong></span></td><td style="font-family:var(--mono);color:var(--accent)">10+4</td><td>4h / 2h</td><td>Dissertation + résumé / compréhension + essai</td><td style="font-size:12px;color:var(--text2)">Plan en 10 min, puis rédaction nette — jamais de brouillon complet</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ════════════════════ COEFFICIENTS ════════════════════ -->
+<div id="tab-coeff" class="tab anim">
+  <div class="card card-accent">
+    <div class="gold-bar"></div>
+    <div class="stitle">Coefficients <span class="hl">par concours</span></div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:1.25rem">ENSAM total 45 · CCINP total 60 · INSA estimé 39</p>
+    <div style="position:relative;width:100%;height:300px"><canvas id="coeff-chart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="stitle">Détail <span class="hl">des coefficients</span></div>
+    <div style="overflow-x:auto"><table class="ft" id="coeff-table"></table></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ═══════════════════ COUNTDOWN ═══════════════════
+function tick(){
+  const target=new Date('2026-04-27T08:00:00');
+  const r=target-new Date();
+  if(r<=0){['cdt-d','cdt-h','cdt-m','cdt-s'].forEach(id=>$(id).textContent='00');return;}
+  $('cdt-d').textContent=String(Math.floor(r/86400000)).padStart(2,'0');
+  $('cdt-h').textContent=String(Math.floor((r%86400000)/3600000)).padStart(2,'0');
+  $('cdt-m').textContent=String(Math.floor((r%3600000)/60000)).padStart(2,'0');
+  $('cdt-s').textContent=String(Math.floor((r%60000)/1000)).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+// ═══════════════════ DATA ═══════════════════
+const SB=[
+  {id:'math',n:'Mathématiques',        c:'#4a8ff0',coef:{ENSAM:8, CCINP:15,INSA:10}},
+  {id:'phy', n:'Physique',             c:'#f07840',coef:{ENSAM:8, CCINP:14,INSA:10}},
+  {id:'si',  n:'Sciences Industrielles',c:'#42c87a',coef:{ENSAM:11,CCINP:14,INSA:10}},
+  {id:'info',n:'Informatique',         c:'#8a70e8',coef:{ENSAM:4, CCINP:4, INSA:3}},
+  {id:'fr',  n:'Français / Philo',     c:'#e05880',coef:{ENSAM:10,CCINP:9, INSA:6}},
+  {id:'lv',  n:'Langues Vivantes',     c:'#f0b840',coef:{ENSAM:4, CCINP:4, INSA:3}},
+];
+
+const CH=[
+  // MATHS — priorités 3
+  {id:'m1',s:'math',n:'Algèbre linéaire (EV, matrices, rang, déterminants)',   p:3,cc:3,en:3,in:3,w:1,
+   tips:'Revois les propriétés du rang, critères de diagonalisabilité. Exercice type : réduction d\'une matrice de rotation.'},
+  {id:'m2',s:'math',n:'Réduction des endomorphismes (valeurs propres, diag.)', p:3,cc:3,en:3,in:3,w:1,
+   tips:'Polynôme caractéristique, trigonalisation, endomorphisme symétrique. Fréquent en S1 des sujets ENSAM.'},
+  {id:'m3',s:'math',n:'Équations différentielles (EDO linéaires, systèmes)',   p:3,cc:3,en:3,in:3,w:1,
+   tips:'Méthode de variation de la constante, systèmes différentiels via matrice exponentielle.'},
+  {id:'m4',s:'math',n:'Intégration (Riemann, intégrales paramétriques)',       p:3,cc:3,en:3,in:3,w:1,
+   tips:'Critères de convergence, interversion intégrale/limite, formule de Leibniz.'},
+  {id:'m5',s:'math',n:'Transformée de Laplace et Fourier',                     p:2,cc:3,en:2,in:2,w:2,
+   tips:'Propriétés des transformées, application aux EDO. Tableau des transformées à mémoriser.'},
+  {id:'m6',s:'math',n:'Suites et séries numériques (convergence)',             p:2,cc:3,en:2,in:2,w:2,
+   tips:'Critères de Riemann, D\'Alembert, comparaison. Séries alternées, convergence absolue.'},
+  {id:'m7',s:'math',n:'Suites et séries de fonctions (CVU, entière)',          p:2,cc:2,en:2,in:2,w:2,
+   tips:'Convergence uniforme, propriétés de la limite, rayon de convergence.'},
+  {id:'m8',s:'math',n:'Espaces euclidiens et hermitiens',                      p:2,cc:2,en:2,in:2,w:2,
+   tips:'Procédé de Gram-Schmidt, endomorphismes symétriques, théorème spectral.'},
+  {id:'m9',s:'math',n:'Calcul différentiel (gradient, Hessien, optimisation)', p:2,cc:2,en:2,in:2,w:2,
+   tips:'Conditions de 1er et 2e ordre, multiplicateurs de Lagrange, points selle.'},
+  {id:'m10',s:'math',n:'Probabilités et statistiques',                          p:2,cc:2,en:2,in:2,w:3,
+   tips:'Lois classiques, convergences (loi des grands nombres, TCL), estimateurs.'},
+  {id:'m11',s:'math',n:'Géométrie (courbes paramétrées, surfaces)',            p:1,cc:1,en:2,in:1,w:4,
+   tips:'Courbure, torsion, surfaces réglées. Moins fréquent mais possible en S3 ENSAM.'},
+  // PHYSIQUE — priorités 3
+  {id:'p1',s:'phy',n:'Électrocinétique et régimes transitoires (RLC)',         p:3,cc:3,en:3,in:3,w:1,
+   tips:'Impédances complexes, filtres, réponse en fréquence. Savoir tracer et interpréter un Bode.'},
+  {id:'p2',s:'phy',n:'Électromagnétisme (Maxwell, ARQS, induction)',           p:3,cc:3,en:3,in:3,w:1,
+   tips:'Loi de Faraday, self-inductance mutuelle, énergie magnétique. Applications industrielles.'},
+  {id:'p3',s:'phy',n:'Thermodynamique (1er et 2e principes, cycles)',          p:3,cc:3,en:3,in:3,w:1,
+   tips:'Cycles thermodynamiques (Carnot, diesel, boudouard), entropie, enthalpie libre.'},
+  {id:'p4',s:'phy',n:'Mécanique des solides (PFD, PFS, moment cinétique)',     p:3,cc:3,en:3,in:3,w:2,
+   tips:'Torseur cinétique, PFD en rotation et translation, conservation de l\'énergie.'},
+  {id:'p5',s:'phy',n:'Ondes mécaniques et électromagnétiques',                 p:2,cc:2,en:2,in:2,w:2,
+   tips:'Équation de propagation, corde vibrante, modes propres, réflexion/transmission.'},
+  {id:'p6',s:'phy',n:'Mécanique des fluides (Bernoulli, Navier-Stokes)',       p:2,cc:3,en:2,in:2,w:3,
+   tips:'Bernoulli appliqué, équation de continuité, nombre de Reynolds, pertes de charge.'},
+  {id:'p7',s:'phy',n:'Optique géométrique et physique (diffraction)',          p:2,cc:2,en:2,in:2,w:3,
+   tips:'Lentilles minces, condition de Gauss, réseau de diffraction, figure d\'interférences.'},
+  {id:'p8',s:'phy',n:'Mécanique du point (oscillateurs, référentiels)',        p:2,cc:2,en:2,in:2,w:2,
+   tips:'Forces inertielles, oscillateurs amorties/forcés, résonance.'},
+  {id:'p9',s:'phy',n:'Physique quantique (introduction)',                       p:1,cc:1,en:1,in:1,w:4,
+   tips:'Modèle de Bohr, dualité onde-corpuscule, équation de Schrödinger (culture).'},
+  // SI — priorités 3
+  {id:'s1',s:'si',n:'Automatique (FTBO/FTBF, correcteurs PID, Bode)',          p:3,cc:3,en:3,in:3,w:1,
+   tips:'Stabilité (Nyquist, Bode, Routh), correcteurs PID, tracé rapide de Bode. POINT CLÉ ENSAM.'},
+  {id:'s2',s:'si',n:'Modélisation et cinématique des mécanismes',              p:3,cc:3,en:3,in:3,w:1,
+   tips:'Torseurs cinématiques, hyperstatisme, graphes de liaison, mécanismes 3D.'},
+  {id:'s3',s:'si',n:'Dynamique des mécanismes (PFD / PFS solides)',            p:3,cc:3,en:3,in:3,w:2,
+   tips:'Équations de Lagrange, PFD en dynamique, calcul des efforts dans les liaisons.'},
+  {id:'s4',s:'si',n:'Résistance des matériaux (flexion, torsion, RDM)',        p:2,cc:2,en:3,in:2,w:2,
+   tips:'Contraintes normales/tangentielles, déformation, critères de dimensionnement.'},
+  {id:'s5',s:'si',n:'Hydraulique et pneumatique',                              p:2,cc:3,en:2,in:2,w:3,
+   tips:'Vérins, distributeurs, calcul de pressions et débits dans les circuits.'},
+  {id:'s6',s:'si',n:'Dimensionnement et résistance à la fatigue',              p:2,cc:2,en:3,in:2,w:3,
+   tips:'Coefficient de sécurité, courbe de Wöhler, critère de Goodman-Haigh.'},
+  {id:'s7',s:'si',n:'Actionneurs et électronique de puissance',               p:2,cc:2,en:2,in:2,w:3,
+   tips:'Moteurs à courant continu, machines asynchrones, convertisseurs statiques.'},
+  {id:'s8',s:'si',n:'Matériaux (choix, propriétés, traitements)',             p:1,cc:1,en:2,in:1,w:4,
+   tips:'Diagramme de phases Fe-C, traitements thermiques, choix matériau/procédé.'},
+  // INFO
+  {id:'i1',s:'info',n:'Algorithmique et complexité (O-notation, preuves)',     p:3,cc:3,en:3,in:3,w:1,
+   tips:'Preuve par invariant de boucle, complexité en temps et espace, dichotomie.'},
+  {id:'i2',s:'info',n:'Structures de données (listes, arbres, graphes)',       p:3,cc:3,en:3,in:3,w:1,
+   tips:'Parcours DFS/BFS, arbres binaires de recherche, files de priorité (tas).'},
+  {id:'i3',s:'info',n:'Programmation Python (numpy, scipy, matplotlib)',       p:3,cc:3,en:3,in:3,w:1,
+   tips:'Vectorisation numpy, résolution de systèmes linéaires, tracé de courbes.'},
+  {id:'i4',s:'info',n:'Récursivité et diviser pour régner',                   p:2,cc:2,en:2,in:2,w:2,
+   tips:'Tri fusion, tri rapide, exponentiation rapide, relation de récurrence.'},
+  {id:'i5',s:'info',n:'Bases de données SQL',                                  p:1,cc:1,en:1,in:1,w:4,
+   tips:'SELECT, JOIN, GROUP BY, sous-requêtes. Souvent en fin de sujet.'},
+  // FR
+  {id:'f1',s:'fr',n:'Dissertation (plan dialectique, argumentation)',           p:3,cc:3,en:3,in:3,w:2,
+   tips:'Plan thèse/antithèse/synthèse ou plan analytique. Références culturelles variées.'},
+  {id:'f2',s:'fr',n:'Résumé de texte (reformulation précise)',                 p:2,cc:2,en:2,in:2,w:3,
+   tips:'1/4 du texte original, aucune citation directe, reformulation totale.'},
+  {id:'f3',s:'fr',n:'Culture générale et thème imposé du concours',           p:2,cc:2,en:2,in:2,w:3,
+   tips:'Thème 2026 : à vérifier. Lire 3–4 ouvrages de référence sur le thème donné.'},
+  // LV
+  {id:'l1',s:'lv',n:'Compréhension écrite (articles scientifiques)',           p:2,cc:2,en:2,in:2,w:3,
+   tips:'Lire des articles MIT Technology Review ou The Economist pour s\'entraîner.'},
+  {id:'l2',s:'lv',n:'Expression écrite (essai, résumé en anglais)',            p:2,cc:2,en:2,in:2,w:3,
+   tips:'Structure PEEL (Point, Evidence, Explanation, Link) pour les paragraphes.'},
+  {id:'l3',s:'lv',n:'Vocabulaire technique et scientifique',                   p:2,cc:2,en:2,in:2,w:3,
+   tips:'Fiches thématiques : énergie, environnement, numérique, IA, aérospatial.'},
+];
+
+// Programme 4 semaines
+const WK=[
+  {n:1,t:'Semaine 1 — Fondamentaux haute priorité',f:'2–8 Avril · Chapitres ★★★ dans toutes les matières',acc:'wk-s1',
+   it:[
+    {s:'Math',d:'Algèbre linéaire complète + Réduction des endomorphismes',h:'8h'},
+    {s:'Math',d:'Équations différentielles ordinaires (ordre 1 et 2)',h:'5h'},
+    {s:'Math',d:'Intégration : Riemann, intégrales paramétriques et doubles',h:'5h'},
+    {s:'Physique',d:'Électrocinétique + régimes transitoires RLC',h:'6h'},
+    {s:'Physique',d:'Électromagnétisme : Maxwell, ARQS, induction de Faraday',h:'6h'},
+    {s:'Physique',d:'Thermodynamique : 1er et 2e principes, cycles',h:'4h'},
+    {s:'SI',d:'Automatique : schémas blocs, FTBF, correcteurs PID, Bode',h:'8h'},
+    {s:'SI',d:'Cinématique des mécanismes, torseurs cinématiques',h:'5h'},
+    {s:'Info',d:'Algorithmique + Structures de données + Python de base',h:'5h'},
+  ]},
+  {n:2,t:'Semaine 2 — Consolidation + Premières annales',f:'9–15 Avril · Chapitres ★★ + annales ciblées',acc:'wk-s2',
+   it:[
+    {s:'Math',d:'Séries numériques (convergence) + Suites de fonctions (CVU)',h:'6h'},
+    {s:'Math',d:'Transformées de Laplace et Fourier : propriétés + application aux EDO',h:'5h'},
+    {s:'Math',d:'Espaces euclidiens (Gram-Schmidt) + Calcul différentiel',h:'5h'},
+    {s:'Physique',d:'Mécanique du solide (PFD, PFS) + Mécanique du point',h:'7h'},
+    {s:'Physique',d:'Ondes mécaniques et EM : propagation, modes propres',h:'4h'},
+    {s:'SI',d:'Dynamique des mécanismes + RDM : flexion, torsion',h:'8h'},
+    {s:'Info',d:'Récursivité + algorithmes de tri (fusion, rapide) + graphes',h:'4h'},
+    {s:'Annales',d:'CCINP Maths 2023 + CCINP SI 2022 — sujets complets chrono',h:'6h'},
+    {s:'Français',d:'Méthodologie dissertation + 1er entraînement complet',h:'3h'},
+  ]},
+  {n:3,t:'Semaine 3 — Spécialisation concours ENSAM',f:'16–22 Avril · Annales ENSAM + chapitres ciblés',acc:'wk-s3',
+   it:[
+    {s:'Math',d:'Probabilités et statistiques : lois, convergences, estimateurs',h:'4h'},
+    {s:'Math',d:'Révision intensive Algèbre + EDO sur annales ENSAM 2022–2024',h:'6h'},
+    {s:'Physique',d:'Mécanique des fluides : Bernoulli, Navier-Stokes, pertes de charge',h:'5h'},
+    {s:'Physique',d:'Optique géométrique et physique : lentilles, diffraction, interférences',h:'4h'},
+    {s:'SI',d:'Hydraulique + Dimensionnement + Résistance à la fatigue',h:'7h'},
+    {s:'SI',d:'Actionneurs + Matériaux : exercices de sélection et dimensionnement',h:'4h'},
+    {s:'Français',d:'3 entraînements dissertation complets (plan + rédaction)',h:'6h'},
+    {s:'LV',d:'Annales anglais 2021–2024 : compréhension + expression',h:'4h'},
+    {s:'Annales',d:'ENSAM Maths 2023 + ENSAM Physique 2023 + ENSAM SI 2023',h:'8h'},
+  ]},
+  {n:4,t:'Semaine 4 — Blancs complets + Révision finale',f:'23–26 Avril · Simulation conditions réelles',acc:'wk-s4',
+   it:[
+    {s:'Blanc',d:'Concours blanc CCINP complet (Maths + Physique + SI + Info, conditions chrono)',h:'12h'},
+    {s:'Blanc',d:'Concours blanc ENSAM/INSA complet (mêmes conditions)',h:'10h'},
+    {s:'Révision',d:'Correction ciblée des erreurs des 2 concours blancs',h:'8h'},
+    {s:'Fiches',d:'Fiches mémo finales : toutes formules-clés par matière',h:'6h'},
+    {s:'Lacunes',d:'Chapitres encore faibles selon avancement (voir maîtrise)',h:'4h'},
+    {s:'Logistique',d:'Relecture fiches la veille + préparation matérielle + repos complet',h:'2h'},
+  ]},
+];
+
+// ═══════════════════ DAILY DATA (26 jours : 2 avril → 27 avril) ═══════════════════
+// Début : jeudi 2 avril. Concours : lundi 27 avril.
+const DAILY=[
+  // ── SEMAINE 1 : Fondamentaux (Jours 1–7) ──
+  {day:1,week:1,label:'Jeudi 2 Avr.',theme:'Algèbre linéaire · Électrocinétique · Automatique',tasks:[
+    {id:'d1t1',s:'Math',n:'Algèbre linéaire — espaces vectoriels, matrices, rang, déterminants',
+     desc:'Revois les propriétés fondamentales : dim(Im)+dim(Ker)=n, calcul de rang par pivot. Faire 3 exercices de type concours (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d1t2',s:'Physique',n:'Électrocinétique — régimes transitoires, circuits RLC, impédances',
+     desc:'Méthode des impédances complexes, réponse fréquentielle, tracé de Bode RC/RL/RLC. Résoudre 2 circuits complets (2h).',h:'2h',c:'#f07840'},
+    {id:'d1t3',s:'SI',n:'Automatique — schémas blocs, FTBO, FTBF, retour unitaire',
+     desc:'Réduction des schémas blocs, calcul des fonctions de transfert, propriétés en boucle fermée. Exercices type concours (2h).',h:'2h',c:'#42c87a'},
+    {id:'d1t4',s:'Anglais',n:'Anglais — compréhension écrite, articles scientifiques',
+     desc:'Lire et analyser 2 articles scientifiques en anglais. Identifier les connecteurs logiques et le vocabulaire technique (1h).',h:'1h',c:'#f0b840'},
+  ]},
+  {day:2,week:1,label:'Vendredi 3 Avr.',theme:'Réduction · Électromagnétisme · Correcteurs PID',tasks:[
+    {id:'d2t1',s:'Math',n:'Réduction des endomorphismes — valeurs propres, vecteurs propres, diagonalisation',
+     desc:'Polynôme caractéristique, critère de diagonalisabilité, trigonalisation. Applications : puissances de matrices, exponentielles matricielles (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d2t2',s:'Physique',n:'Électromagnétisme — équations de Maxwell, ARQS, induction de Faraday',
+     desc:'Loi de Faraday, loi de Lenz, auto-induction, énergie magnétique. 2 exercices d\'induction avec mouvement (2h).',h:'2h',c:'#f07840'},
+    {id:'d2t3',s:'SI',n:'Automatique — Correcteurs PID, critère de Routh, stabilité',
+     desc:'Conception d\'un correcteur PID, méthode de Ziegler-Nichols, critère de Routh-Hurwitz. Exercices de réglage (2h).',h:'2h',c:'#42c87a'},
+    {id:'d2t4',s:'Français',n:'Méthodologie dissertation — plan dialectique et argumentation',
+     desc:'Réviser la méthode : thèse/antithèse/synthèse, transitions, introduction. Écrire une introduction complète sur un thème imposé (1h).',h:'1h',c:'#e05880'},
+  ]},
+  {day:3,week:1,label:'Samedi 4 Avr.',theme:'EDO · Thermodynamique · Cinématique',tasks:[
+    {id:'d3t1',s:'Math',n:'Équations différentielles — EDO linéaires ordre 1 et 2',
+     desc:'Méthode de variation de la constante, équations homogènes et avec second membre. Résoudre 4 EDO de difficultés croissantes (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d3t2',s:'Physique',n:'Thermodynamique — 1er principe, enthalpie, cycles moteurs',
+     desc:'Applications du 1er principe aux gaz parfaits et réels. Cycles de Carnot, Rankine, diesels. Calcul du rendement (2h).',h:'2h',c:'#f07840'},
+    {id:'d3t3',s:'SI',n:'Cinématique des mécanismes — torseurs, liaisons, graphe de structure',
+     desc:'Torseurs cinématiques associés aux liaisons standard, calcul de degrés de mobilité et d\'hyperstatisme (2h).',h:'2h',c:'#42c87a'},
+    {id:'d3t4',s:'Info',n:'Algorithmique — O-notation, preuves de terminaison et correction',
+     desc:'Complexité en temps et espace, invariant de boucle, preuve par récurrence. 3 exercices de preuves d\'algorithmes (1h).',h:'1h',c:'#8a70e8'},
+  ]},
+  {day:4,week:1,label:'Dimanche 5 Avr.',theme:'Intégration · Thermo 2e P · Dynamique',tasks:[
+    {id:'d4t1',s:'Math',n:'Intégration — Riemann, intégrales impropres, paramétriques',
+     desc:'Critères de Riemann, interversion intégrale/limite (Lebesgue), formule de Leibniz. 3 intégrales paramétriques (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d4t2',s:'Physique',n:'Thermodynamique — 2e principe, entropie, machines thermiques',
+     desc:'Entropie, inégalité de Clausius, machines frigorifiques et pompes à chaleur. Cycle frigorifique complet (2h).',h:'2h',c:'#f07840'},
+    {id:'d4t3',s:'SI',n:'Dynamique des mécanismes — PFD, PFS, équations du mouvement',
+     desc:'Principe fondamental en dynamique, torseur dynamique, moment cinétique. Mécanisme bielle-manivelle (2h).',h:'2h',c:'#42c87a'},
+    {id:'d4t4',s:'Anglais',n:'Anglais — expression écrite, essai court de 200 mots',
+     desc:'Écrire un essai argumentatif court sur un sujet technologique en anglais. Soigner la structure PEEL (1h).',h:'1h',c:'#f0b840'},
+  ]},
+  {day:5,week:1,label:'Lundi 7 Avr.',theme:'Laplace · Mécanique du point · RDM',tasks:[
+    {id:'d5t1',s:'Math',n:'Transformée de Laplace — propriétés, application aux EDO',
+     desc:'Table des transformées, théorèmes de translation et de dérivation. Résoudre 3 EDO par Laplace (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d5t2',s:'Physique',n:'Mécanique du point — oscillateurs, référentiels non galiléens',
+     desc:'Forces inertielles, oscillateur harmonique amorti, oscillateur forcé, résonance. 2 exercices de mécanique du point (2h).',h:'2h',c:'#f07840'},
+    {id:'d5t3',s:'SI',n:'Résistance des matériaux — contraintes de flexion et de torsion',
+     desc:'Théorie des poutres, contraintes normales et tangentielles en flexion pure, moment fléchissant, déflexion (2h).',h:'2h',c:'#42c87a'},
+    {id:'d5t4',s:'Français',n:'Dissertation — introduction et plan détaillé complet',
+     desc:'S\'entraîner à rédiger une introduction et un plan en 30 min chrono. Évaluer la qualité des transitions (1h).',h:'1h',c:'#e05880'},
+  ]},
+  {day:6,week:1,label:'Mardi 8 Avr.',theme:'Fourier · Mécanique des solides · Hydraulique',tasks:[
+    {id:'d6t1',s:'Math',n:'Transformée de Fourier — propriétés, convolution, spectre',
+     desc:'Série de Fourier, transformée de Fourier continue, théorème de Parseval. Application à un signal physique (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d6t2',s:'Physique',n:'Mécanique des solides — PFD, PFS, moment cinétique',
+     desc:'Torseur cinétique d\'un solide, PFD en translation et rotation, énergie cinétique. Solide en rotation pure (2h).',h:'2h',c:'#f07840'},
+    {id:'d6t3',s:'SI',n:'Hydraulique et pneumatique — vérins, distributeurs, circuits',
+     desc:'Calcul de pressions et de débits dans un circuit hydraulique, modélisation d\'un actionneur linéaire (2h).',h:'2h',c:'#42c87a'},
+    {id:'d6t4',s:'Info',n:'Structures de données — listes chaînées, arbres binaires, graphes',
+     desc:'Implémentation Python : liste chainée, arbre binaire de recherche, représentation d\'un graphe. 3 exercices (1h).',h:'1h',c:'#8a70e8'},
+  ]},
+  {day:7,week:1,label:'Mercredi 9 Avr.',theme:'Révision S1 + Annales Semaine 1',tasks:[
+    {id:'d7t1',s:'Math',n:'BILAN S1 Maths — exercices annales sur Algèbre + EDO + Intégration',
+     desc:'Faire 2 exercices d\'annales ENSAM Maths sur les chapitres vus en S1. Chronomètre 30 min/exercice (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d7t2',s:'Physique',n:'BILAN S1 Physique — exercices annales Électro + Thermo',
+     desc:'Faire 2 exercices d\'annales sur électrocinétique et thermodynamique. Corriger méthodiquement (2h).',h:'2h',c:'#f07840'},
+    {id:'d7t3',s:'SI',n:'BILAN S1 SI — exercices annales Automatique + Cinématique',
+     desc:'Faire 1 exercice annales complet SI (automatique + cinématique). Identifier les lacunes persistantes (2h).',h:'2h',c:'#42c87a'},
+    {id:'d7t4',s:'Anglais',n:'Vocabulaire technique — fiches thématiques par domaine',
+     desc:'Constituer des fiches de vocabulaire : énergie, mécanique, numérique, environnement. 50 mots/thème (1h).',h:'1h',c:'#f0b840'},
+  ]},
+  // ── SEMAINE 2 : Consolidation (Jours 8–14) ──
+  {day:8,week:2,label:'Jeudi 10 Avr.',theme:'Séries numériques · Ondes · Dimensionnement',tasks:[
+    {id:'d8t1',s:'Math',n:'Suites et séries numériques — critères de convergence',
+     desc:'Critère de Riemann, D\'Alembert, Cauchy, comparaison, Abel. Séries alternées et convergence absolue. 4 exercices (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d8t2',s:'Physique',n:'Ondes mécaniques et EM — propagation, corde vibrante',
+     desc:'Équation d\'onde, solution générale, conditions aux limites, modes propres d\'une corde. Calcul des fréquences propres (2h).',h:'2h',c:'#f07840'},
+    {id:'d8t3',s:'SI',n:'Dimensionnement et résistance à la fatigue',
+     desc:'Coefficient de sécurité, courbe de Wöhler, diagramme de Goodman-Haigh, critères de von Mises. Exercice de dimensionnement complet (2h).',h:'2h',c:'#42c87a'},
+    {id:'d8t4',s:'Français',n:'Résumé de texte — méthode et premier exercice',
+     desc:'Règle du 1/4 : résumer un texte de 1200 mots en 300 mots, sans citation directe, reformulation totale (1h).',h:'1h',c:'#e05880'},
+  ]},
+  {day:9,week:2,label:'Vendredi 11 Avr.',theme:'Séries de fonctions · Fluides · Actionneurs',tasks:[
+    {id:'d9t1',s:'Math',n:'Séries de fonctions — CVU, séries entières, rayon de convergence',
+     desc:'Convergence simple vs uniforme, propriétés de la limite (continuité, intégration, dérivation). 3 exercices CVU (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d9t2',s:'Physique',n:'Mécanique des fluides — Bernoulli, équation de continuité',
+     desc:'Bernoulli statique et dynamique, débit volumique, viscosité, pertes régulières et singulières. 2 applications industrielles (2h).',h:'2h',c:'#f07840'},
+    {id:'d9t3',s:'SI',n:'Actionneurs et électronique de puissance',
+     desc:'Moteur à courant continu, caractéristiques mécaniques, convertisseurs statiques (hacheur, onduleur). Exercice de dimensionnement (2h).',h:'2h',c:'#42c87a'},
+    {id:'d9t4',s:'Info',n:'Python — numpy, scipy, matplotlib : calcul scientifique',
+     desc:'Résolution de systèmes linéaires, interpolation, intégration numérique, tracer des graphes annotés (1h).',h:'1h',c:'#8a70e8'},
+  ]},
+  {day:10,week:2,label:'Samedi 12 Avr.',theme:'Espaces euclidiens · Fluides avancés · Matériaux',tasks:[
+    {id:'d10t1',s:'Math',n:'Espaces euclidiens — produit scalaire, Gram-Schmidt, théorème spectral',
+     desc:'Orthogonalisation de Gram-Schmidt, endomorphismes symétriques, théorème spectral réel. 2 exercices de réduction (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d10t2',s:'Physique',n:'Mécanique des fluides avancée — Navier-Stokes, viscosité',
+     desc:'Équation de Navier-Stokes simplifiée, écoulements laminaires (Poiseuille), nombre de Reynolds, régimes d\'écoulement (2h).',h:'2h',c:'#f07840'},
+    {id:'d10t3',s:'SI',n:'Matériaux — propriétés, traitements thermiques, choix',
+     desc:'Diagramme Fe-C, traitements : recuit, trempe, revenu, cémentation. Exercice de sélection matériau par CES (2h).',h:'2h',c:'#42c87a'},
+    {id:'d10t4',s:'Anglais',n:'Compréhension écrite — texte technique MIT Technology Review',
+     desc:'Lire un article sur un sujet d\'ingénierie, répondre aux questions de compréhension, repérer les mots-clés techniques (1h).',h:'1h',c:'#f0b840'},
+  ]},
+  {day:11,week:2,label:'Dimanche 13 Avr.',theme:'Calcul différentiel · Optique · Annales SI',tasks:[
+    {id:'d11t1',s:'Math',n:'Calcul différentiel — gradient, Hessien, multiplicateurs de Lagrange',
+     desc:'Conditions d\'ordre 1 et 2, classification des points critiques, optimisation sous contrainte. 3 exercices d\'optimisation (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d11t2',s:'Physique',n:'Optique géométrique — systèmes de lentilles, grossissement',
+     desc:'Lentilles minces, condition de Gauss, association de lentilles, instruments d\'optique : lunette, microscope (2h).',h:'2h',c:'#f07840'},
+    {id:'d11t3',s:'SI',n:'ANNALES ENSAM SI 2022 — sujet complet (2h chrono)',
+     desc:'Faire le sujet ENSAM SI 2022 en conditions réelles, chrono 2h. Ne pas regarder le corrigé avant d\'avoir terminé (2h).',h:'2h',c:'#42c87a'},
+    {id:'d11t4',s:'Français',n:'Culture générale — lecture active sur thème du concours',
+     desc:'Lire un essai ou extrait philosophique sur le thème du concours PT 2026. Prendre des notes de lecture structurées (1h).',h:'1h',c:'#e05880'},
+  ]},
+  {day:12,week:2,label:'Lundi 14 Avr.',theme:'Probabilités · Optique physique · Annales Maths',tasks:[
+    {id:'d12t1',s:'Math',n:'Probabilités — variables aléatoires, lois classiques (Gauss, Poisson)',
+     desc:'Loi normale, loi de Poisson, espérance, variance, covariance, loi des grands nombres, TCL. 3 exercices de calcul de probabilités (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d12t2',s:'Physique',n:'Optique physique — diffraction, interférences, réseaux',
+     desc:'Fentes de Young, figure de diffraction par une ouverture, réseau de diffraction, équation des réseaux. 2 exercices (2h).',h:'2h',c:'#f07840'},
+    {id:'d12t3',s:'SI',n:'Révision Automatique — correction annales + Bode approfondi',
+     desc:'Tracé rapide du diagramme de Bode (asymptotes), marges de stabilité, conception de correcteurs. 3 exercices (2h).',h:'2h',c:'#42c87a'},
+    {id:'d12t4',s:'Info',n:'Récursivité — tri fusion, tri rapide, exponentiation rapide',
+     desc:'Implémentation et analyse de complexité : tri par fusion O(n log n), tri rapide, calcul récursif de puissances (1h).',h:'1h',c:'#8a70e8'},
+  ]},
+  {day:13,week:2,label:'Mardi 15 Avr.',theme:'Statistiques · Mécanique solide · Annales',tasks:[
+    {id:'d13t1',s:'Math',n:'Statistiques — estimateurs, tests, intervalles de confiance',
+     desc:'Estimateurs sans biais, maximum de vraisemblance, test du χ², intervalle de confiance au niveau 95%. 2 exercices (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d13t2',s:'Physique',n:'ANNALES CCINP Physique 2022 — sujet complet chrono',
+     desc:'Faire le sujet CCINP Physique 2022 en 2h chrono. Analyser les questions manquées en priorité (2h).',h:'2h',c:'#f07840'},
+    {id:'d13t3',s:'SI',n:'Dynamique des mécanismes — exercices PFD avancés',
+     desc:'Équations de Lagrange pour un mécanisme à plusieurs corps. Robot à 2 DDL, calcul des couples moteurs (2h).',h:'2h',c:'#42c87a'},
+    {id:'d13t4',s:'Anglais',n:'Expression écrite — essai argumentatif 250 mots',
+     desc:'Rédiger un essai anglais sur un sujet technologique imposé. Viser le style clair, concis, avec exemples chiffrés (1h).',h:'1h',c:'#f0b840'},
+  ]},
+  {day:14,week:2,label:'Mercredi 16 Avr.',theme:'ANNALES COMPLÈTES — Bilan S2',tasks:[
+    {id:'d14t1',s:'Math',n:'ANNALES ENSAM Maths 2023 — sujet complet (2h30 chrono)',
+     desc:'Conditions réelles : pas d\'aide extérieure, chronomètre strict. Lire tout le sujet en 5 min avant de commencer (2h)',h:'2h',c:'#4a8ff0'},
+    {id:'d14t2',s:'Physique',n:'ANNALES CCINP Maths 2023 — correction ciblée',
+     desc:'Corriger en détail chaque question ratée. Identifier les notions à retravailler. Faire une liste d\'exercices ciblés (2h).',h:'2h',c:'#f07840'},
+    {id:'d14t3',s:'SI',n:'ANNALES CCINP SI 2023 — 2h chrono puis correction',
+     desc:'Sujet complet en 2h puis correction détaillée. Identifier si les lacunes sont méthodologiques ou de cours (2h).',h:'2h',c:'#42c87a'},
+    {id:'d14t4',s:'Français',n:'Dissertation complète entraînement n°1',
+     desc:'Dissertation complète de 2h sur un sujet de culture générale. Plan, introduction, développement, conclusion (1h).',h:'1h',c:'#e05880'},
+  ]},
+  // ── SEMAINE 3 : Spécialisation ENSAM (Jours 15–21) ──
+  {day:15,week:3,label:'Jeudi 17 Avr.',theme:'Révision Élec · Annales Physique ENSAM · Graphes',tasks:[
+    {id:'d15t1',s:'Math',n:'Révision Algèbre + Intégration — annales ENSAM ciblées',
+     desc:'Exercices annales ENSAM Maths sur les sujets de S1. Focus : réduction d\'endomorphismes, EDO systèmes (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d15t2',s:'Physique',n:'Approfondissement Électrocinétique + Électromagnétisme — annales ENSAM',
+     desc:'Exercices d\'annales ENSAM Physique sur les parties électromagnétisme. Applications industrielles : transformateurs, moteurs (2h).',h:'2h',c:'#f07840'},
+    {id:'d15t3',s:'SI',n:'Révision Automatique avancée — annales ENSAM 2021, 2022',
+     desc:'Sujets complets d\'automatique ENSAM. Diagramme de Nyquist, correcteurs avancés, systèmes discrets (2h).',h:'2h',c:'#42c87a'},
+    {id:'d15t4',s:'Info',n:'Algorithmes de graphes — DFS, BFS, Dijkstra, arbres couvrants',
+     desc:'Implémentation Python de DFS/BFS, algorithme de Dijkstra, union-find. Exercices de chemin le plus court (1h).',h:'1h',c:'#8a70e8'},
+  ]},
+  {day:16,week:3,label:'Vendredi 18 Avr.',theme:'Révision Intégrales · Thermo ENSAM · RDM avancé',tasks:[
+    {id:'d16t1',s:'Math',n:'Révision Intégration + Séries — exercices annales ENSAM',
+     desc:'Annales ENSAM Maths : parties intégration, séries de Fourier. Calculer des séries entières sur des exemples classiques (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d16t2',s:'Physique',n:'Révision Thermodynamique — annales ENSAM 2022, 2023',
+     desc:'Applications thermodynamiques industrielles : turbines, compresseurs, échangeurs de chaleur. 2 exercices annales (2h).',h:'2h',c:'#f07840'},
+    {id:'d16t3',s:'SI',n:'RDM avancée — torsion, flexion déviée, stabilité des colonnes',
+     desc:'Flambement (Euler), flexion composée, contraintes biaxiales. 2 exercices de dimensionnement complets (2h).',h:'2h',c:'#42c87a'},
+    {id:'d16t4',s:'Anglais',n:'Annales LV — compréhension + expression écrite type concours',
+     desc:'Faire un sujet d\'anglais de concours complet : compréhension d\'un texte + essai argumentatif en conditions (1h).',h:'1h',c:'#f0b840'},
+  ]},
+  {day:17,week:3,label:'Samedi 19 Avr.',theme:'Séries + Espaces Eucl. · Ondes · Hydraulique',tasks:[
+    {id:'d17t1',s:'Math',n:'Révision Séries de fonctions + Espaces euclidiens — annales',
+     desc:'CVU, permutation intégrale/série, Gram-Schmidt. Exercices d\'annales sur les deux chapitres. Synthèse par fiche (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d17t2',s:'Physique',n:'Révision Ondes + Optique — annales ENSAM ciblées',
+     desc:'Exercices d\'annales ENSAM sur les ondes et l\'optique. Traitement du signal, modulation, diffraction (2h).',h:'2h',c:'#f07840'},
+    {id:'d17t3',s:'SI',n:'Hydraulique avancée + Pneumatique — annales ENSAM',
+     desc:'Circuit hydraulique complet : pompe, vérin, distributeur, régulateur de débit. Calcul de pertes de charge (2h).',h:'2h',c:'#42c87a'},
+    {id:'d17t4',s:'Français',n:'Dissertation entraînement n°2 — plan + développement complet',
+     desc:'Écrire un développement complet (2 parties sur 3) en 1h. Se concentrer sur la qualité des transitions et des exemples (1h).',h:'1h',c:'#e05880'},
+  ]},
+  {day:18,week:3,label:'Dimanche 20 Avr.',theme:'Probabilités · Fluides CCINP · Actionneurs',tasks:[
+    {id:'d18t1',s:'Math',n:'Approfondissement Probabilités + Statistiques — annales',
+     desc:'Annales ENSAM sur les probabilités : TCL appliqué, intervalles de confiance, tests d\'hypothèse (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d18t2',s:'Physique',n:'Mécanique des fluides — annales CCINP ciblées',
+     desc:'Sujets d\'annales CCINP sur les fluides : Bernoulli, pertes de charge, similitude hydraulique (2h).',h:'2h',c:'#f07840'},
+    {id:'d18t3',s:'SI',n:'Actionneurs + Dimensionnement complet — annales ENSAM',
+     desc:'Système de motorisation électrique complet : moteur DC, asservissement de vitesse, dimensionnement (2h).',h:'2h',c:'#42c87a'},
+    {id:'d18t4',s:'Info',n:'Bases de données SQL — SELECT, JOIN, GROUP BY, sous-requêtes',
+     desc:'Exercices de requêtes SQL sur une base de données mécanique. Optimisation de requêtes (1h).',h:'1h',c:'#8a70e8'},
+  ]},
+  {day:19,week:3,label:'Lundi 21 Avr.',theme:'Calcul Diff · Mécanique solide · Matériaux',tasks:[
+    {id:'d19t1',s:'Math',n:'Calcul différentiel — optimisation, Lagrange, applications',
+     desc:'Optimisation sous contraintes multiples, conditions KKT. Applications en physique : minimisation d\'énergie (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d19t2',s:'Physique',n:'Mécanique des solides — révision annales ENSAM',
+     desc:'Dynamique des solides en rotation, moment d\'inertie, rotation autour d\'un axe fixe. 2 exercices annales ENSAM (2h).',h:'2h',c:'#f07840'},
+    {id:'d19t3',s:'SI',n:'Matériaux — exercices de sélection et dimensionnement',
+     desc:'Sélection d\'un matériau selon des critères de performance, calcul des propriétés nécessaires, comparaison (2h).',h:'2h',c:'#42c87a'},
+    {id:'d19t4',s:'Anglais',n:'Révision vocabulaire technique + essai court de synthèse',
+     desc:'Réviser les fiches de vocabulaire, puis écrire un essai de 150 mots sur un sujet technique en 20 min (1h).',h:'1h',c:'#f0b840'},
+  ]},
+  {day:20,week:3,label:'Mardi 22 Avr.',theme:'BLANC ENSAM — Maths + Physique (conditions réelles)',tasks:[
+    {id:'d20t1',s:'Math',n:'🔴 BLANC ENSAM — Mathématiques (3h chrono STRICT)',
+     desc:'Conditions réelles : bureau isolé, chronomètre, aucune aide. Lire tout le sujet en 5 min. Gérer la priorité des questions (3h).',h:'3h',c:'#e84040'},
+    {id:'d20t2',s:'Physique',n:'🔴 BLANC ENSAM — Physique (3h chrono STRICT)',
+     desc:'Même protocole. Ne pas s\'attarder sur une question bloquante. Rédiger proprement même les réponses incertaines (3h).',h:'3h',c:'#e84040'},
+    {id:'d20t3',s:'Français',n:'Dissertation entraînement n°3 — plan + rédaction complète',
+     desc:'Dissertation complète en 1h. Thème : prépare un sujet de ton choix en lien avec la science et la société (1h).',h:'1h',c:'#e05880'},
+  ]},
+  {day:21,week:3,label:'Mercredi 23 Avr.',theme:'BLANC ENSAM — SI + Info + Correction',tasks:[
+    {id:'d21t1',s:'SI',n:'🔴 BLANC ENSAM — Sciences Industrielles (4h chrono STRICT)',
+     desc:'Lire le dossier technique AVANT de répondre (10 min). Gérer les 4h sans dépasser le temps alloué par partie (4h).',h:'4h',c:'#e84040'},
+    {id:'d21t2',s:'Info',n:'🔴 BLANC — Informatique (2h chrono)',
+     desc:'Sujet Python + algorithmique en 2h. Tester mentalement ton code sur l\'exemple du sujet avant de rendre (2h).',h:'2h',c:'#e84040'},
+    {id:'d21t3',s:'Révision',n:'Correction ciblée du blanc ENSAM — erreurs prioritaires',
+     desc:'Corriger UNIQUEMENT les questions ratées. Comprendre l\'erreur, ne pas juste recopier la correction (1h).',h:'1h',c:'#42c87a'},
+  ]},
+  // ── SEMAINE 4 : Révision finale (Jours 22–26) ──
+  {day:22,week:4,label:'Jeudi 24 Avr.',theme:'Fiches mémo · Lacunes · Révision intensive',tasks:[
+    {id:'d22t1',s:'Math',n:'Fiche mémo Mathématiques — toutes les formules-clés condensées',
+     desc:'Créer une fiche A4 recto-verso : matrices, EDO, intégrales, séries, transformées, probabilités. La tester sans regarder le cours (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d22t2',s:'Physique',n:'Fiche mémo Physique — formules et méthodes essentielles',
+     desc:'Fiche A4 : Maxwell, Laplace, Bernoulli, Carnot, Fresnel. Inclure les ordres de grandeur typiques (2h).',h:'2h',c:'#f07840'},
+    {id:'d22t3',s:'SI',n:'Fiche mémo SI — formules automatique, RDM, cinématique',
+     desc:'Fiche : Bode, critères stabilité, torseurs, contraintes RDM, Goodman, pertes de charge. Ultra-dense (2h).',h:'2h',c:'#42c87a'},
+    {id:'d22t4',s:'Anglais',n:'Révision finale anglais — dernier entraînement annales LV',
+     desc:'Faire un dernier sujet d\'anglais type concours en conditions. Réviser le vocabulaire de tes fiches thématiques (1h).',h:'1h',c:'#f0b840'},
+  ]},
+  {day:23,week:4,label:'Vendredi 25 Avr.',theme:'Révision intensive des chapitres faibles',tasks:[
+    {id:'d23t1',s:'Math',n:'Chapitres Maths les plus faibles — exercices ciblés intensifs',
+     desc:'Basé sur ta maîtrise dans l\'onglet Chapitres : concentre-toi sur les chapitres à 0–50%. Exercices ciblés (2h).',h:'2h',c:'#4a8ff0'},
+    {id:'d23t2',s:'Physique',n:'Chapitres Physique les plus faibles — exercices ciblés',
+     desc:'Même démarche pour la Physique. Si fluides ou optique physique sont faibles, priorité absolue ici (2h).',h:'2h',c:'#f07840'},
+    {id:'d23t3',s:'SI',n:'Chapitres SI les plus faibles — exercices ciblés intensifs',
+     desc:'Matériaux, fatigue, actionneurs : identifier les lacunes restantes et faire les exercices les plus classiques (2h).',h:'2h',c:'#42c87a'},
+    {id:'d23t4',s:'Français',n:'Dissertation finale entraînement n°4 — plan + introduction + conclusion',
+     desc:'Se concentrer sur l\'introduction (accroche, problématique, annonce) et la conclusion. Ce sont les parties les plus notées (1h).',h:'1h',c:'#e05880'},
+  ]},
+  {day:24,week:4,label:'Samedi 26 Avr.',theme:'Veille concours — Relecture + Repos',tasks:[
+    {id:'d24t1',s:'Math',n:'Relecture fiches mémo Maths — formules essentielles seulement',
+     desc:'Lire lentement ta fiche mémo Maths. Ne rien apprendre de nouveau. Juste consolider ce qui est déjà acquis (1h30).',h:'1h30',c:'#4a8ff0'},
+    {id:'d24t2',s:'Physique',n:'Relecture fiches mémo Physique — formules essentielles',
+     desc:'Même démarche pour ta fiche Physique. Ferme les yeux et récite les formules les plus importantes à voix haute (1h30).',h:'1h30',c:'#f07840'},
+    {id:'d24t3',s:'SI',n:'Relecture fiches mémo SI — automatique + RDM + cinématique',
+     desc:'Révision légère de ta fiche SI. Ne pas refaire d\'exercices. Visualiser mentalement la méthode de résolution (1h).',h:'1h',c:'#42c87a'},
+    {id:'d24t4',s:'Logistique',n:'🎯 Préparation matérielle + Bonne nuit — TU ES PRÊT !',
+     desc:'Préparer le sac : calculatrice, règle, stylos, convocation, CNI. Se coucher à 22h maximum. Tu as fait le travail — fais confiance au processus. 🚀',h:'1h',c:'#e8c84a'},
+  ]},
+  {day:25,week:4,label:'Dimanche 27 Avr.',theme:'🏆 JOUR DU CONCOURS — Banque PT ENSAM',tasks:[
+    {id:'d25t1',s:'Concours',n:'🏆 CONCOURS — Épreuve Mathématiques',
+     desc:'Lire tout le sujet en 5 min. Commencer par les parties où tu es le plus à l\'aise. Ne jamais laisser de question en blanc. Tu peux le faire ! 💪',h:'3h',c:'#e8c84a'},
+    {id:'d25t2',s:'Concours',n:'🏆 CONCOURS — Épreuve Physique',
+     desc:'Même stratégie. Gère ton temps : 30 min par partie. Rédige proprement, le correcteur note aussi la clarté du raisonnement.',h:'3h',c:'#e8c84a'},
+    {id:'d25t3',s:'Concours',n:'🏆 CONCOURS — Sciences Industrielles (épreuve longue)',
+     desc:'L\'épreuve reine à l\'ENSAM ! Lire le dossier technique COMPLET en 10 min avant de répondre. Coeff 11 — chaque point compte.',h:'4h',c:'#e8c84a'},
+    {id:'d25t4',s:'Concours',n:'🏆 CONCOURS — Informatique',
+     desc:'Épreuve souvent plus accessible. Python + algorithmique. Tester mentalement ton code sur l\'exemple du sujet. Bonne chance ! 🎯',h:'2h',c:'#e8c84a'},
+  ]},
+];
+
+// ═══════════════════ MASTERY ═══════════════════
+const LEVELS=[
+  {v:0,label:'0%',lname:'Non vu'},
+  {v:25,label:'25%',lname:'Vu'},
+  {v:50,label:'50%',lname:'Compris'},
+  {v:75,label:'75%',lname:'Maîtrisé'},
+  {v:100,label:'100%',lname:'Expert'},
+];
+function mColor(v){
+  if(v===0)return'#3a4e68';
+  if(v<=25)return'#4a8ff0';
+  if(v<=50)return'#f07840';
+  if(v<=75)return'#42c87a';
+  return'#e8c84a';
+}
+function mName(v){return LEVELS.find(l=>l.v===v)?.lname||'Non vu';}
+
+const LS_MK='ensam_mastery_v1';
+const LS_DC='ensam_daily_v1';
+function loadMK(){try{return JSON.parse(localStorage.getItem(LS_MK))||{};}catch(e){return{};}}
+function saveMK(){try{localStorage.setItem(LS_MK,JSON.stringify(mk));}catch(e){}}
+function loadDC(){try{return JSON.parse(localStorage.getItem(LS_DC))||{};}catch(e){return{};}}
+function saveDC(){try{localStorage.setItem(LS_DC,JSON.stringify(dc));}catch(e){}}
+const mk=loadMK();
+const dc=loadDC();
+
+const $=id=>document.getElementById(id);
+const sb=id=>SB.find(s=>s.id===id);
+const pStars=p=>p===3?'★★★':p===2?'★★':'★';
+const pBadge=p=>p===3?'b-red':p===2?'b-orange':'b-green';
+const tot=CH.length;
+
+function getM(id){return mk[id]??0;}
+function gp(){return Math.round(CH.reduce((s,c)=>s+getM(c.id),0)/tot);}
+function spct(sid){
+  const chs=CH.filter(x=>x.s===sid);
+  return{t:chs.length,p:Math.round(chs.reduce((s,c)=>s+getM(c.id),0)/chs.length)};
+}
+
+// ═══════════════════ TABS ═══════════════════
+let at='dash',sf='all',pf='all',chartBuilt=false,weekChartBuilt=false;
+function sw(id){
+  at=id;
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('on'));
+  $('tab-'+id).classList.add('on');
+  document.querySelectorAll('.nav-btn').forEach(e=>{
+    if(e.getAttribute('onclick')===`sw('${id}')`)e.classList.add('on');
+  });
+  if(id==='coeff'&&!chartBuilt)buildCoeffChart();
+}
+
+// ═══════════════════ DASHBOARD ═══════════════════
+function renderDash(){
+  const p=gp();
+  const mastered=CH.filter(c=>getM(c.id)>=75).length;
+  const inprog=CH.filter(c=>getM(c.id)>0&&getM(c.id)<75).length;
+  const notDone=CH.filter(c=>getM(c.id)===0).length;
+
+  // Today's day number
+  const start=new Date('2026-04-02');const today=new Date();
+  const diffDays=Math.floor((today-start)/86400000)+1;
+  const dayNum=Math.min(Math.max(diffDays,1),25);
+
+  $('metrics').innerHTML=`
+    <div class="mc" style="--mc-color:#e84040">
+      <div class="mc-label">Jours restants</div>
+      <div class="mc-value" id="days-left">—</div>
+      <div class="mc-sub">avant le concours</div>
+    </div>
+    <div class="mc" style="--mc-color:${mColor(p)}">
+      <div class="mc-label">Maîtrise globale</div>
+      <div class="mc-value">${p}%</div>
+      <div class="mc-sub">${tot} chapitres</div>
+    </div>
+    <div class="mc" style="--mc-color:#42c87a">
+      <div class="mc-label">Chapitres ≥ 75%</div>
+      <div class="mc-value">${mastered}<span style="font-size:1rem;color:var(--text3)">/${tot}</span></div>
+      <div class="mc-sub">maîtrisés ou expert</div>
+    </div>
+    <div class="mc" style="--mc-color:#f07840">
+      <div class="mc-label">En cours</div>
+      <div class="mc-value" style="color:#f07840">${inprog}</div>
+      <div class="mc-sub">${notDone} non commencés</div>
+    </div>`;
+
+  // Update days left
+  const target=new Date('2026-04-27T08:00:00');
+  const dLeft=Math.max(0,Math.ceil((target-new Date())/86400000));
+  const dlEl=$('days-left');if(dlEl)dlEl.textContent=dLeft;
+
+  // Phases
+  const phases=[
+    {n:'Phase 1',t:'Fondamentaux',d:'2–9 Avr.',w:1,color:'#4a8ff0'},
+    {n:'Phase 2',t:'Consolidation',d:'10–16 Avr.',w:2,color:'#f07840'},
+    {n:'Phase 3',t:'Spécialisation',d:'17–23 Avr.',w:3,color:'#42c87a'},
+    {n:'Phase 4',t:'Blancs & Fiches',d:'24–27 Avr.',w:4,color:'#e8c84a'},
+  ];
+  const currentWeek=Math.min(Math.ceil(dayNum/7),4);
+  $('phases-row').innerHTML=phases.map((ph,i)=>{
+    const active=ph.w===currentWeek;
+    const done=ph.w<currentWeek;
+    return`<div class="phase-block" style="background:${active?'rgba(232,200,74,.04)':''}">
+      <div class="phase-num">${ph.n}</div>
+      <div class="phase-title" style="color:${active?'var(--accent)':done?'#42c87a':'var(--text2)'}">${ph.t}</div>
+      <div class="phase-dates" style="color:${active?'var(--accent-dim)':'var(--text3)'}">${ph.d}</div>
+      <div class="phase-bar" style="background:${ph.color};opacity:${done?1:active?.8:.2}"></div>
+    </div>`;
+  }).join('');
+
+  // Subject progress bars
+  const r=44,c=50,circ=2*Math.PI*r,dash=circ-(p/100)*circ;
+  const bars=SB.map(s=>{
+    const{p:sp}=spct(s.id);
+    return`<div class="pb-row">
+      <div class="pb-meta">
+        <span class="pb-label"><span class="pb-dot" style="background:${s.c}"></span>${s.n}</span>
+        <span class="pb-val" style="color:${mColor(sp)}">${sp}%</span>
+      </div>
+      <div class="pb-track"><div class="pb-fill" style="width:${sp}%;background:${s.c}"></div></div>
+    </div>`;
+  }).join('');
+
+  $('subj-progress').innerHTML=`
+    <div class="donut-wrap">
+      <svg class="donut-svg" width="100" height="100" viewBox="0 0 100 100">
+        <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--border)" stroke-width="6"/>
+        <circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="6"
+          stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dash}"
+          transform="rotate(-90 ${c} ${c})" style="transition:stroke-dashoffset .6s;filter:drop-shadow(0 0 6px rgba(232,200,74,.5))"/>
+        <text x="${c}" y="${c}" text-anchor="middle" dominant-baseline="middle"
+          font-family="'IBM Plex Mono'" font-size="16" fill="var(--accent)" font-weight="500">${p}%</text>
+      </svg>
+      <div>
+        <div class="stitle" style="margin-bottom:4px">Maîtrise <span class="hl">globale</span></div>
+        <p style="font-size:12px;color:var(--text2)">Moyenne sur ${tot} chapitres</p>
+      </div>
+    </div>${bars}`;
+
+  // Top priorities
+  const tops=CH.filter(c=>c.p===3).slice(0,8);
+  const rows=tops.map(c=>{
+    const s=sb(c.s);const v=getM(c.id);
+    return`<div class="tp-row">
+      <span class="tp-name" title="${c.n}">${c.n}</span>
+      <div class="m-bar-wrap"><div class="m-bar-fill" style="width:${v}%;background:${mColor(v)}"></div></div>
+      <span style="font-family:var(--mono);font-size:10px;color:${mColor(v)};min-width:30px;text-align:right">${v}%</span>
+      <span class="badge b-ghost" style="font-size:9px">${s.n.split(' ')[0]}</span>
+    </div>`;
+  }).join('');
+  $('top-priorities').innerHTML=`<div class="card" style="height:100%">
+    <div class="gold-bar"></div>
+    <div class="stitle" style="margin-bottom:4px">Top <span class="hl">priorités ★★★</span></div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:.75rem">Barre = maîtrise actuelle</p>
+    ${rows}</div>`;
+
+  buildWeekChart();
+}
+
+// ═══════════════════ WEEK + TIME CHARTS ═══════════════════
+function buildWeekChart(){
+  if(weekChartBuilt)return;
+  weekChartBuilt=true;
+
+  // Weekly progress based on chapters per week
+  const weekData=[1,2,3,4].map(w=>{
+    const chs=CH.filter(c=>c.w===w);
+    return chs.length?Math.round(chs.reduce((s,c)=>s+getM(c.id),0)/chs.length):0;
+  });
+
+  const weekCtx=$('week-chart');
+  if(!weekCtx)return;
+  new Chart(weekCtx,{
+    type:'bar',
+    data:{
+      labels:['S1 — Fondamentaux','S2 — Consolidation','S3 — Spécialisation','S4 — Révision finale'],
+      datasets:[{
+        label:'Maîtrise moyenne',
+        data:weekData,
+        backgroundColor:['rgba(74,143,240,.6)','rgba(240,120,64,.6)','rgba(66,200,122,.6)','rgba(232,200,74,.6)'],
+        borderColor:['#4a8ff0','#f07840','#42c87a','#e8c84a'],
+        borderWidth:1,borderRadius:6,
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`Maîtrise : ${ctx.raw}%`}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#7a8fa8',font:{size:10,family:"'IBM Plex Sans'"}}},
+        y:{beginAtZero:true,max:100,grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#7a8fa8',stepSize:25,font:{family:"'IBM Plex Mono'"},callback:v=>v+'%'}}
+      }
+    }
+  });
+
+  // Time distribution doughnut
+  const timeCtx=$('time-chart');
+  if(!timeCtx)return;
+  const timeData=[{n:'Mathématiques',h:42,c:'#4a8ff0'},{n:'Sciences Industr.',h:45,c:'#42c87a'},{n:'Physique',h:40,c:'#f07840'},{n:'Informatique',h:12,c:'#8a70e8'},{n:'Français/LV',h:16,c:'#e05880'},{n:'Annales/Blancs',h:30,c:'#e8c84a'}];
+  new Chart(timeCtx,{
+    type:'doughnut',
+    data:{
+      labels:timeData.map(x=>x.n),
+      datasets:[{data:timeData.map(x=>x.h),backgroundColor:timeData.map(x=>x.c+'bb'),borderColor:timeData.map(x=>x.c),borderWidth:1,hoverOffset:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{position:'right',labels:{color:'#7a8fa8',font:{size:11,family:"'IBM Plex Sans'"},boxWidth:10}},
+        tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw}h`}}}
+    }
+  });
+}
+
+// ═══════════════════ CHAPTERS ═══════════════════
+function renderChap(){
+  const vis=CH.filter(c=>(sf==='all'||c.s===sf)&&(pf==='all'||c.p===+pf));
+  $('subj-filters').innerHTML=
+    `<button class="f-btn${sf==='all'?' on':''}" onclick="setSF('all')">Toutes matières</button>`+
+    SB.map(s=>`<button class="f-btn${sf===s.id?' on':''}" onclick="setSF('${s.id}')">${s.n.split(' ')[0]}</button>`).join('');
+  $('prio-filters').innerHTML=
+    `<button class="f-btn${pf==='all'?' on':''}" onclick="setPF('all')">Toutes priorités</button>
+     <button class="f-btn${pf==='3'?' on':''}" onclick="setPF('3')"><span style="color:#f08080">★★★</span> Très fréquent</button>
+     <button class="f-btn${pf==='2'?' on':''}" onclick="setPF('2')"><span style="color:#f0a070">★★</span> Fréquent</button>
+     <button class="f-btn${pf==='1'?' on':''}" onclick="setPF('1')">★ Rare</button>`;
+  const avg=vis.length?Math.round(vis.reduce((s,c)=>s+getM(c.id),0)/vis.length):0;
+  $('chap-count').innerHTML=`${vis.length} chapitre(s) · Maîtrise moyenne : <span style="color:${mColor(avg)};font-family:var(--mono)">${avg}%</span>`;
+  let html='';
+  if(sf==='all'){
+    SB.forEach(s=>{
+      const chs=vis.filter(c=>c.s===s.id);if(!chs.length)return;
+      const{p}=spct(s.id);
+      html+=`<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s.c}"></span>
+          <span style="font-family:var(--serif);font-size:1rem;font-weight:700">${s.n}</span>
+          <span style="font-size:11px;color:var(--text3)">ENSAM coeff.${s.coef.ENSAM}</span>
+        </div>
+        <span style="font-family:var(--mono);font-size:12px;color:${mColor(p)}">${p}% moy.</span>
+      </div>${chs.map(chRow).join('')}</div>`;
+    });
+  } else {
+    html=`<div class="card">${vis.map(chRow).join('')}</div>`;
+  }
+  $('chap-list').innerHTML=html||'<p style="color:var(--text3);font-size:13px">Aucun chapitre pour ce filtre.</p>';
+}
+function chRow(c){
+  const s=sb(c.s);
+  return`<div class="mastery-row">
+    <div class="ch-name-wrap">
+      <span class="ch-name">${c.n}</span>
+      <div class="ch-meta">
+        <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${s.c}"></span>
+        <span style="font-size:11px;color:var(--text3)">${s.n.split(' ')[0]} · Semaine ${c.w}</span>
+        <span class="badge ${pBadge(c.p)}" style="font-size:9px">${pStars(c.p)}</span>
+        ${c.tips?`<span style="font-size:10px;color:var(--text3);max-width:300px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:none" class="ch-tip">💡 ${c.tips}</span>`:''}
+      </div>
+      ${c.tips?`<div class="tip-box" style="margin-top:8px;font-size:12px;display:none" id="tip-${c.id}">💡 <strong>Conseil :</strong> ${c.tips}</div>`:''}
+    </div>
+    ${msControl(c.id)}
+  </div>`;
+}
+function msControl(id){
+  const v=getM(id);
+  const btns=LEVELS.map(l=>`<button id="ms-${id}-${l.v}" class="ms-btn${v===l.v?' lv-'+l.v:''}" title="${l.lname}" onclick="setMastery('${id}',${l.v})">${l.label}</button>`).join('');
+  return`<div class="ms-wrap">
+    <div class="ms-label" id="ml-${id}" style="color:${v>0?mColor(v):'var(--text3)'}">${mName(v)}${v>0?' · '+v+'%':''}</div>
+    <div class="ms-seg">${btns}</div>
+  </div>`;
+}
+function setMastery(id,val){
+  mk[id]=val;saveMK();
+  const bar=$('mb-'+id),lbl=$('ml-'+id);
+  if(bar){bar.style.width=val+'%';bar.style.background=mColor(val);}
+  if(lbl){lbl.textContent=mName(val)+(val>0?' · '+val+'%':'');lbl.style.color=val>0?mColor(val):'var(--text3)';}
+  LEVELS.forEach(l=>{const b=$('ms-'+id+'-'+l.v);if(!b)return;b.className='ms-btn';if(val===l.v)b.className='ms-btn lv-'+l.v;});
+  renderDash();
+}
+function setSF(v){sf=v;renderChap();}
+function setPF(v){pf=v;renderChap();}
+
+// ═══════════════════ PLANNING ═══════════════════
+function renderPlan(){
+  $('plan-content').innerHTML=WK.map(w=>{
+    const total=w.it.reduce((s,i)=>s+parseInt(i.h),0);
+    return`<div class="wk-card ${w.acc}">
+      <div class="wk-header">
+        <div><div class="wk-title">${w.t}</div><div class="wk-sub">${w.f}</div></div>
+        <span class="badge b-gold">~${total}h prévues</span>
+      </div>
+      ${w.it.map(i=>`<div class="t-row"><span class="t-subj">${i.s}</span><span class="t-name">${i.d}</span><span class="t-h">${i.h}</span></div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════ DAILY ═══════════════════
+let currentDay=1;
+
+function getTodayDayNum(){
+  const start=new Date('2026-04-02');const today=new Date();
+  const diffDays=Math.floor((today-start)/86400000)+1;
+  return Math.min(Math.max(diffDays,1),25);
+}
+
+function getDayProgress(day){
+  const d=DAILY.find(x=>x.day===day);if(!d)return{done:0,total:0,pct:0};
+  const done=d.tasks.filter(t=>dc[t.id]).length;
+  return{done,total:d.tasks.length,pct:d.tasks.length?Math.round(done/d.tasks.length*100):0};
+}
+function isDayComplete(day){const{done,total}=getDayProgress(day);return done===total&&total>0;}
+
+function toggleCheck(taskId,dayNum){
+  dc[taskId]=!dc[taskId];saveDC();
+  renderDailyDay(dayNum);renderDailyOverview();
+}
+function goDay(delta){
+  const newDay=currentDay+delta;
+  if(newDay<1||newDay>25)return;
+  currentDay=newDay;renderDailyDay(currentDay);renderDailyOverview();
+}
+function goToday(){
+  currentDay=getTodayDayNum();
+  renderDailyDay(currentDay);renderDailyOverview();
+}
+
+function renderDailyDay(dayNum){
+  const d=DAILY.find(x=>x.day===dayNum);
+  if(!d){$('daily-content').innerHTML='';return;}
+  const{done,total,pct}=getDayProgress(dayNum);
+  const complete=done===total&&total>0;
+  const totalH=d.tasks.reduce((s,t)=>{const m=t.h.match(/(\d+)h?(\d*)/);return s+(m?parseInt(m[1])+(m[2]?parseInt(m[2])/60:0):0);},0);
+  const todayDayNum=getTodayDayNum();
+  const isToday=dayNum===todayDayNum;
+
+  $('daily-title').innerHTML=`<span style="color:var(--text2);font-size:.9rem">Jour ${dayNum} —</span> ${d.label} <span style="color:var(--accent);font-size:.9rem">· ${d.theme}</span>`;
+  const tb=$('today-badge');if(tb)tb.style.display=isToday?'inline-block':'none';
+  $('prev-day').disabled=dayNum<=1;
+  $('next-day').disabled=dayNum>=25;
+
+  let html='';
+  if(complete)html+=`<div class="day-complete-banner">✅ Journée complète — Excellent travail ! Continue sur ta lancée.</div>`;
+  html+=`<div class="day-card">
+    <div class="day-header">
+      <div>
+        <div class="day-title">${d.label} — ${d.theme}</div>
+        <div class="day-subtitle">Jour ${dayNum}/25 · ~${Math.round(totalH)}h de travail · Semaine ${d.week}</div>
+      </div>
+      <div class="day-progress-wrap">
+        <div class="day-progress-lbl">${done}/${total} tâches · ${pct}%</div>
+        <div class="day-progress-bar"><div class="day-progress-fill" style="width:${pct}%"></div></div>
+      </div>
+    </div>
+    ${d.tasks.map(t=>{
+      const checked=!!dc[t.id];
+      return`<div class="task-item" onclick="toggleCheck('${t.id}',${dayNum})">
+        <div class="task-cb${checked?' checked':''}"></div>
+        <div class="task-info">
+          <div class="task-name${checked?' done':''}">${t.n}</div>
+          ${t.desc?`<div class="task-desc${checked?' done':''}">${t.desc}</div>`:''}
+          <div class="task-meta">
+            <span class="task-subj" style="background:${t.c}22;border:1px solid ${t.c}55;color:${t.c}">${t.s}</span>
+          </div>
+        </div>
+        <span class="task-h">${t.h}</span>
+      </div>`;
+    }).join('')}
+  </div>`;
+  $('daily-content').innerHTML=html;
+}
+
+function renderDailyOverview(){
+  const weeks=[1,2,3,4];let html='';
+  const weekLabels=['Fondamentaux','Consolidation','Spécialisation ENSAM','Révision finale'];
+  weeks.forEach((w,wi)=>{
+    const days=DAILY.filter(d=>d.week===w);
+    const wDone=days.filter(d=>isDayComplete(d.day)).length;
+    html+=`<div style="margin-bottom:1.25rem">
+      <div class="week-label">Semaine ${w} — ${weekLabels[wi]} · ${wDone}/${days.length} jours complétés</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">`;
+    days.forEach(d=>{
+      const{pct}=getDayProgress(d.day);
+      const complete=isDayComplete(d.day);
+      const active=d.day===currentDay;
+      html+=`<div onclick="currentDay=${d.day};renderDailyDay(${d.day});renderDailyOverview()" style="cursor:pointer;padding:8px 10px;border-radius:8px;border:1px solid ${active?'var(--accent)':complete?'rgba(66,200,122,.4)':pct>0?'var(--border2)':'var(--border)'};background:${active?'var(--accent-glow)':complete?'rgba(66,200,122,.07)':pct>0?'rgba(255,255,255,.02)':'none'};min-width:72px;text-align:center;transition:all .2s">
+        <div style="font-family:var(--mono);font-size:10px;color:${active?'var(--accent)':complete?'#42c87a':'var(--text3)'}">J${d.day}</div>
+        <div style="font-size:9px;color:${active?'var(--accent)':complete?'#42c87a':'var(--text2)'};margin-top:2px;line-height:1.3">${d.label.split(' ')[0]}</div>
+        <div style="margin-top:5px;height:3px;background:var(--border);border-radius:2px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${complete?'#42c87a':active?'var(--accent)':'#4a8ff0'};border-radius:2px"></div></div>
+        <div style="font-size:9px;color:${complete?'#42c87a':'var(--text3)'};margin-top:3px">${complete?'✓ Fini':pct>0?pct+'%':'—'}</div>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  $('daily-overview').innerHTML=html;
+}
+
+function renderDaily(){
+  currentDay=getTodayDayNum();
+  renderDailyDay(currentDay);renderDailyOverview();
+}
+
+// ═══════════════════ COEFFICIENTS CHART ═══════════════════
+function buildCoeffChart(){
+  chartBuilt=true;
+  const ctx=$('coeff-chart');
+  if(!ctx)return;
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['Maths','Physique','SI','Info','Français','LV'],
+      datasets:[
+        {label:'ENSAM',data:SB.map(s=>s.coef.ENSAM),backgroundColor:'#42c87a99',borderColor:'#42c87a',borderRadius:4,borderWidth:1},
+        {label:'CCINP',data:SB.map(s=>s.coef.CCINP),backgroundColor:'#4a8ff099',borderColor:'#4a8ff0',borderRadius:4,borderWidth:1},
+        {label:'INSA',data:SB.map(s=>s.coef.INSA), backgroundColor:'#f0784099',borderColor:'#f07840',borderRadius:4,borderWidth:1},
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'#7a8fa8',font:{family:"'IBM Plex Sans'"}}},
+        tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: coeff. ${ctx.raw}`}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#7a8fa8',font:{family:"'IBM Plex Sans'"}}},
+        y:{beginAtZero:true,grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#7a8fa8',stepSize:2,font:{family:"'IBM Plex Mono'"}}}
+      }
+    }
+  });
+  // Coefficient table
+  const trows=SB.map(s=>{
+    const pct=Math.round(s.coef.ENSAM/45*100);
+    return`<tr>
+      <td><div style="display:flex;align-items:center;gap:7px"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.c}"></span>${s.n}</div></td>
+      <td style="font-family:var(--mono);font-weight:500;color:var(--accent)">${s.coef.ENSAM}</td>
+      <td style="font-family:var(--mono)">${s.coef.CCINP}</td>
+      <td style="font-family:var(--mono)">${s.coef.INSA}</td>
+      <td><div style="display:flex;align-items:center;gap:6px"><div class="pb-track" style="width:90px"><div class="pb-fill" style="width:${pct}%;background:${s.c}"></div></div><span style="font-family:var(--mono);font-size:11px;color:var(--text2)">${pct}%</span></div></td>
+    </tr>`;
+  }).join('');
+  $('coeff-table').innerHTML=`<thead><tr><th>Matière</th><th>ENSAM</th><th>CCINP</th><th>INSA</th><th>Poids ENSAM</th></tr></thead><tbody>${trows}</tbody>`;
+}
+
+// ═══════════════════ RESET ═══════════════════
+function resetAll(){
+  if(!confirm('Remettre toute la progression à zéro (maîtrise et tâches) ?'))return;
+  Object.keys(mk).forEach(k=>delete mk[k]);
+  Object.keys(dc).forEach(k=>delete dc[k]);
+  saveMK();saveDC();
+  renderDash();renderChap();renderDaily();
+}
+
+// ═══════════════════ INIT ═══════════════════
+renderDash();renderChap();renderPlan();renderDaily();
+</script>
+</body>
+</html>
