@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banque PT 2026 — Révisions 3 semaines</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161e;
+  --bg3: #1a1e2a;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8eaf0;
+  --text2: #8b90a0;
+  --text3: #555a6e;
+  --accent: #5b7cfa;
+  --accent2: #7b9bff;
+  --gold: #f5c842;
+  --gold2: #ffd96a;
+  --red: #ff5a5a;
+  --green: #4ecb71;
+  --orange: #ff8c42;
+  --purple: #a87cff;
+  --teal: #3dd6c8;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; }
+
+/* NAV */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(13,15,20,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; gap: 0; height: 56px; }
+.nav-logo { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; color: var(--text); margin-right: 2rem; white-space: nowrap; }
+.nav-logo span { color: var(--accent2); }
+.nav-tabs { display: flex; gap: 0; overflow-x: auto; flex: 1; }
+.nav-tab { padding: 0 16px; height: 56px; display: flex; align-items: center; font-size: 13px; color: var(--text2); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; font-weight: 400; background: none; border-top: none; border-left: none; border-right: none; }
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+.countdown-mini { display: flex; gap: 8px; align-items: center; margin-left: auto; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text2); white-space: nowrap; }
+.countdown-mini strong { color: var(--gold); font-size: 14px; }
+
+/* PAGES */
+.page { display: none; padding: 80px 0 60px; min-height: 100vh; }
+.page.active { display: block; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* HERO */
+.hero { text-align: center; padding: 4rem 1.5rem 3rem; }
+.hero-badge { display: inline-block; background: rgba(91,124,250,0.15); border: 1px solid rgba(91,124,250,0.3); color: var(--accent2); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 1.5rem; }
+.hero h1 { font-family: 'Fraunces', serif; font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.15; color: var(--text); margin-bottom: 0.5rem; }
+.hero h1 span { color: var(--gold); font-style: italic; }
+.hero-sub { color: var(--text2); font-size: 16px; margin-bottom: 2.5rem; }
+
+/* COUNTDOWN */
+.countdown-box { display: inline-grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); margin-bottom: 3rem; }
+.cd-unit { background: var(--bg2); padding: 1.5rem 2rem; text-align: center; min-width: 90px; }
+.cd-num { font-family: 'DM Mono', monospace; font-size: 2.8rem; font-weight: 500; color: var(--gold); line-height: 1; display: block; }
+.cd-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 6px; display: block; }
+
+/* STAT CARDS */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 2rem; }
+.stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.stat-card .label { font-size: 12px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.stat-card .value { font-family: 'DM Mono', monospace; font-size: 1.8rem; font-weight: 500; color: var(--text); }
+.stat-card .value span { font-size: 13px; color: var(--text2); }
+.stat-card .sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+/* PROGRESS GLOBAL */
+.progress-section { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.progress-header h3 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; }
+.progress-pct { font-family: 'DM Mono', monospace; font-size: 2rem; font-weight: 500; color: var(--accent2); }
+.prog-bar-container { background: var(--bg3); border-radius: 4px; height: 8px; overflow: hidden; margin-bottom: 6px; }
+.prog-bar { height: 100%; border-radius: 4px; background: var(--accent); transition: width 0.6s ease; }
+.prog-bar.gold { background: var(--gold); }
+.prog-bar.green { background: var(--green); }
+.prog-bar.red { background: var(--red); }
+.prog-bar.orange { background: var(--orange); }
+.prog-bar.purple { background: var(--purple); }
+.prog-bar.teal { background: var(--teal); }
+.prog-bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 12px; }
+
+/* MATIÈRES GRID */
+.matieres-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.matiere-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; cursor: pointer; transition: border-color 0.2s; }
+.matiere-card:hover { border-color: var(--border2); }
+.mat-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.mat-title { font-weight: 500; font-size: 14px; color: var(--text); }
+.mat-coeff { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); }
+.mat-pct { font-family: 'DM Mono', monospace; font-size: 1.4rem; font-weight: 500; }
+.mat-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; margin-bottom: 10px; }
+.badge-critical { background: rgba(255,90,90,0.15); color: var(--red); }
+.badge-high { background: rgba(245,200,66,0.15); color: var(--gold); }
+.badge-medium { background: rgba(78,203,113,0.15); color: var(--green); }
+
+/* CHAPITRES */
+.chapitres-list { display: flex; flex-direction: column; gap: 6px; }
+.chapitre-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--bg3); border-radius: 6px; cursor: pointer; transition: background 0.15s; }
+.chapitre-item:hover { background: rgba(255,255,255,0.04); }
+.chapitre-check { width: 18px; height: 18px; border: 1.5px solid var(--border2); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: all 0.15s; }
+.chapitre-check.done { background: var(--green); border-color: var(--green); }
+.chapitre-check.done::after { content: '✓'; font-size: 11px; color: #000; font-weight: 700; }
+.chapitre-name { flex: 1; font-size: 13px; color: var(--text2); }
+.chapitre-name.done { color: var(--text3); text-decoration: line-through; }
+.chapitre-freq { font-size: 10px; color: var(--gold); }
+.chapitre-freq.low { color: var(--text3); }
+.chapitre-freq.med { color: var(--orange); }
+.freq-stars { letter-spacing: 2px; }
+.niveau-select { background: var(--bg); border: 1px solid var(--border); color: var(--text2); border-radius: 4px; padding: 2px 6px; font-size: 11px; font-family: 'DM Mono', monospace; cursor: pointer; }
+
+/* SECTION TITLES */
+.section-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
+.section-sub { color: var(--text2); font-size: 14px; margin-bottom: 1.5rem; }
+
+/* PLANNING */
+.semaine-block { margin-bottom: 2rem; }
+.semaine-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; cursor: pointer; }
+.semaine-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 15px; }
+.semaine-dates { font-size: 12px; color: var(--text2); }
+.semaine-badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+.semaine-body { border: 1px solid var(--border); border-top: none; border-radius: 0 0 var(--radius) var(--radius); overflow: hidden; }
+.jour-row { display: grid; grid-template-columns: 110px 1fr; border-bottom: 1px solid var(--border); }
+.jour-row:last-child { border-bottom: none; }
+.jour-label { padding: 12px 14px; background: var(--bg3); font-size: 12px; font-weight: 500; color: var(--text2); display: flex; align-items: center; font-family: 'DM Mono', monospace; border-right: 1px solid var(--border); }
+.jour-content { padding: 12px 16px; background: var(--bg2); }
+.jour-tasks { display: flex; flex-wrap: wrap; gap: 6px; }
+.task-pill { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.15s; border: 1px solid transparent; }
+.task-pill.maths { background: rgba(91,124,250,0.1); color: #8aaaff; border-color: rgba(91,124,250,0.2); }
+.task-pill.physique { background: rgba(61,214,200,0.1); color: var(--teal); border-color: rgba(61,214,200,0.2); }
+.task-pill.chimie { background: rgba(168,124,255,0.1); color: var(--purple); border-color: rgba(168,124,255,0.2); }
+.task-pill.si { background: rgba(255,140,66,0.1); color: var(--orange); border-color: rgba(255,140,66,0.2); }
+.task-pill.info { background: rgba(78,203,113,0.1); color: var(--green); border-color: rgba(78,203,113,0.2); }
+.task-pill.annales { background: rgba(245,200,66,0.1); color: var(--gold); border-color: rgba(245,200,66,0.2); }
+.task-pill.francais { background: rgba(255,90,90,0.1); color: var(--red); border-color: rgba(255,90,90,0.2); }
+.task-pill.done-task { opacity: 0.4; text-decoration: line-through; }
+.task-check { width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 9px; }
+.task-check.checked { background: currentColor; }
+.task-check.checked::after { content: '✓'; color: #000; font-weight: 700; }
+
+/* ANALYSE */
+.analyse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+@media (max-width: 700px) { .analyse-grid { grid-template-columns: 1fr; } }
+.analyse-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.analyse-card h4 { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.theme-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.theme-name { font-size: 13px; color: var(--text); flex: 1; }
+.theme-bar-wrap { width: 120px; background: var(--bg3); border-radius: 3px; height: 6px; overflow: hidden; }
+.theme-bar-fill { height: 100%; border-radius: 3px; }
+.theme-count { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); width: 30px; text-align: right; }
+.hot-badge { font-size: 10px; background: rgba(255,90,90,0.2); color: var(--red); padding: 2px 6px; border-radius: 3px; font-weight: 500; }
+.cold-badge { font-size: 10px; background: rgba(78,203,113,0.15); color: var(--green); padding: 2px 6px; border-radius: 3px; font-weight: 500; }
+
+/* COEFFICIENTS */
+.coeff-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.coeff-table th { padding: 10px 14px; text-align: left; background: var(--bg3); color: var(--text3); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid var(--border); }
+.coeff-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text2); }
+.coeff-table tr:last-child td { border-bottom: none; }
+.coeff-table tr:hover td { background: rgba(255,255,255,0.02); }
+.coeff-num { font-family: 'DM Mono', monospace; color: var(--text); font-weight: 500; }
+.coeff-high { color: var(--gold) !important; font-weight: 500; }
+
+/* ALERTE TOMBERA */
+.tombera-section { background: linear-gradient(135deg, rgba(255,90,90,0.06), rgba(245,200,66,0.06)); border: 1px solid rgba(255,90,90,0.15); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
+.tombera-title { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; font-family: 'Fraunces', serif; font-size: 16px; font-weight: 700; color: var(--text); }
+.tombera-title::before { content: '🎯'; }
+.tombera-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.tombera-item { background: rgba(255,90,90,0.07); border: 1px solid rgba(255,90,90,0.1); border-radius: 8px; padding: 10px 12px; }
+.tombera-item .mat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 3px; }
+.tombera-item .theme { font-size: 13px; font-weight: 500; color: var(--text); }
+.tombera-item .reason { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+/* RESET BTN */
+.reset-btn { background: none; border: 1px solid var(--border2); color: var(--text2); padding: 6px 14px; border-radius: 6px; font-size: 12px; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+/* JOUR DETAIL */
+.jour-detail { margin-top: 10px; display: none; }
+.jour-detail.open { display: block; }
+.detail-block { background: var(--bg3); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--text2); line-height: 1.7; }
+.detail-block strong { color: var(--text); }
+
+/* TOGGLE CHEVRON */
+.chevron { transition: transform 0.3s; display: inline-block; }
+.chevron.open { transform: rotate(180deg); }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.8rem; }
+  .cd-num { font-size: 1.8rem; }
+  .cd-unit { min-width: 60px; padding: 1rem; }
+  .nav-logo { font-size: 14px; }
+  .jour-row { grid-template-columns: 80px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Banque <span>PT</span> 2026</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('dashboard')">Tableau de bord</button>
+    <button class="nav-tab" onclick="showPage('chapitres')">Chapitres</button>
+    <button class="nav-tab" onclick="showPage('planning')">Planning 3 semaines</button>
+    <button class="nav-tab" onclick="showPage('analyse')">Analyse concours</button>
+    <button class="nav-tab" onclick="showPage('coefficients')">Coefficients</button>
+  </div>
+  <div class="countdown-mini">
+    <strong id="nav-days">—</strong> j restants
+  </div>
+</nav>
+
+<!-- PAGE DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="hero">
+    <div class="hero-badge">Concours du 27 avril 2026 à 8h00</div>
+    <h1>Tes 3 semaines<br><span>décisives</span></h1>
+    <p class="hero-sub">Programme personnalisé Banque PT — filière PT · 3 épreuves de maths · 2 physique · 2 SI · 1 info/modélisation</p>
+    <div class="countdown-box">
+      <div class="cd-unit"><span class="cd-num" id="cd-j">—</span><span class="cd-label">Jours</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-h">—</span><span class="cd-label">Heures</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-m">—</span><span class="cd-label">Min</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cd-s">—</span><span class="cd-label">Sec</span></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Chapitres révisés</div>
+        <div class="value"><span id="done-count">0</span> <span>/ <span id="total-count">0</span></span></div>
+        <div class="sub">Sur tous les thèmes</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Progression globale</div>
+        <div class="value"><span id="global-pct">0</span><span>%</span></div>
+        <div class="sub">Tous chapitres confondus</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Tâches du jour</div>
+        <div class="value"><span id="today-done">0</span> <span>/ <span id="today-total">0</span></span></div>
+        <div class="sub">Planning jour J</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Priorité absolue</div>
+        <div class="value" style="font-size:1.1rem;line-height:1.3">Maths A<br><span>Probabilités</span></div>
+        <div class="sub">★★★ Tombe chaque année</div>
+      </div>
+    </div>
+
+    <!-- Progression par matière -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <h3>Progression par matière</h3>
+        <span class="progress-pct" id="prog-global-pct">0%</span>
+      </div>
+      <div id="prog-bars"></div>
+    </div>
+
+    <!-- Tombera très probablement -->
+    <div class="tombera-section">
+      <div class="tombera-title">Sujets très probables au concours 2026</div>
+      <div class="tombera-grid">
+        <div class="tombera-item"><div class="mat">Maths A</div><div class="theme">Algèbre linéaire + Probabilités</div><div class="reason">Présent 10/10 dernières années</div></div>
+        <div class="tombera-item"><div class="mat">Maths B</div><div class="theme">Réduction / espaces euclidiens</div><div class="reason">Thème récurrent depuis réforme 2015</div></div>
+        <div class="tombera-item"><div class="mat">Maths C</div><div class="theme">Séries entières + intégrales à param.</div><div class="reason">Dernières annales convergent vers ce thème</div></div>
+        <div class="tombera-item"><div class="mat">Physique A</div><div class="theme">Électrocinétique + SLCI</div><div class="reason">Régulation / filtrage : présent chaque année</div></div>
+        <div class="tombera-item"><div class="mat">Physique B Thermo</div><div class="theme">Machine thermique ditherme</div><div class="reason">2024 pompe à chaleur, cycles chaque année</div></div>
+        <div class="tombera-item"><div class="mat">Physique B Chimie</div><div class="theme">Cinétique + Thermochimie</div><div class="reason">Constant sur 10 ans</div></div>
+        <div class="tombera-item"><div class="mat">Info / Modélisation</div><div class="theme">SLCI + Python sur système physique</div><div class="reason">Format stable depuis 2019</div></div>
+        <div class="tombera-item"><div class="mat">SI A</div><div class="theme">Modélisation mécanique + motorisation</div><div class="reason">Axe fort depuis 3 ans</div></div>
+      </div>
+    </div>
+
+    <div style="text-align:right;margin-top:1rem">
+      <button class="reset-btn" onclick="resetAll()">↺ Réinitialiser ma progression</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE CHAPITRES -->
+<div id="page-chapitres" class="page">
+  <div class="container" style="padding-top:2rem">
+    <div class="section-title">Tous les chapitres</div>
+    <p class="section-sub">Coche chaque chapitre terminé · ★★★ = tombe tous les ans · ★★ = fréquent · ★ = rare</p>
+    <div class="matieres-grid" id="chapitres-container"></div>
+  </div>
+</div>
+
+<!-- PAGE PLANNING -->
+<div id="page-planning" class="page">
+  <div class="container" style="padding-top:2rem">
+    <div class="section-title">Planning 3 semaines</div>
+    <p class="section-sub">Du 7 avril au 26 avril 2026 · ~6h de travail par jour · Stratégie : révisions actives + annales</p>
+    <div id="planning-container"></div>
+  </div>
+</div>
+
+<!-- PAGE ANALYSE -->
+<div id="page-analyse" class="page">
+  <div class="container" style="padding-top:2rem">
+    <div class="section-title">Analyse des 10 dernières années</div>
+    <p class="section-sub">Fréquence des thèmes dans les sujets Banque PT 2015–2025</p>
+
+    <div class="analyse-grid">
+      <div class="analyse-card">
+        <h4>Maths A — Algèbre + Probabilités</h4>
+        <div id="analyse-mathsA"></div>
+      </div>
+      <div class="analyse-card">
+        <h4>Maths B — Géométrie + Algèbre</h4>
+        <div id="analyse-mathsB"></div>
+      </div>
+      <div class="analyse-card">
+        <h4>Maths C — Analyse</h4>
+        <div id="analyse-mathsC"></div>
+      </div>
+      <div class="analyse-card">
+        <h4>Physique A — Physique générale</h4>
+        <div id="analyse-physA"></div>
+      </div>
+      <div class="analyse-card">
+        <h4>Physique B — Thermo + Chimie</h4>
+        <div id="analyse-physB"></div>
+      </div>
+      <div class="analyse-card">
+        <h4>SI + Info / Modélisation</h4>
+        <div id="analyse-si"></div>
+      </div>
+    </div>
+
+    <!-- Timeline annales -->
+    <div class="analyse-card" style="margin-top:0">
+      <h4>Historique des thèmes Physique B Thermo (2015–2025)</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+        <div class="theme-row"><div class="theme-name">2025</div><div style="flex:1;font-size:12px;color:var(--text2)">Générateur d'eau atmosphérique — cycles frigorifiques</div><span class="hot-badge">★★★</span></div>
+        <div class="theme-row"><div class="theme-name">2024</div><div style="flex:1;font-size:12px;color:var(--text2)">Pompe à chaleur R410A / R32 — modèle ditherme</div><span class="hot-badge">★★★</span></div>
+        <div class="theme-row"><div class="theme-name">2023</div><div style="flex:1;font-size:12px;color:var(--text2)">Géothermie — transport chaleur, centrales</div><span class="hot-badge">★★★</span></div>
+        <div class="theme-row"><div class="theme-name">2022</div><div style="flex:1;font-size:12px;color:var(--text2)">Climatiseur — cycle de Rankine inversé</div><span class="hot-badge">★★★</span></div>
+        <div class="theme-row"><div class="theme-name">2021</div><div style="flex:1;font-size:12px;color:var(--text2)">Propulsion spatiale — détente, échangeurs</div><span class="hot-badge">★★</span></div>
+        <div class="theme-row"><div class="theme-name">2020</div><div style="flex:1;font-size:12px;color:var(--text2)">Stockage thermique — calorimétrie, changement d'état</div><span class="hot-badge">★★★</span></div>
+        <div class="theme-row"><div class="theme-name">2019</div><div style="flex:1;font-size:12px;color:var(--text2)">Distillation — équilibre L-V, diagrammes binaires</div><span class="hot-badge">★★</span></div>
+        <div class="theme-row"><div class="theme-name">2018</div><div style="flex:1;font-size:12px;color:var(--text2)">Turbine à gaz — cycle de Brayton</div><span class="hot-badge">★★★</span></div>
+        <div class="theme-row"><div class="theme-name">2017</div><div style="flex:1;font-size:12px;color:var(--text2)">Pile à combustible — conversion électrochimique</div><span class="hot-badge">★★</span></div>
+        <div class="theme-row"><div class="theme-name">2016</div><div style="flex:1;font-size:12px;color:var(--text2)">Centrale nucléaire — cycle de Rankine</div><span class="hot-badge">★★★</span></div>
+        <div class="theme-row"><div class="theme-name">2015</div><div style="flex:1;font-size:12px;color:var(--text2)">Moteur Stirling — cycles thermodynamiques</div><span class="hot-badge">★★★</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE COEFFICIENTS -->
+<div id="page-coefficients" class="page">
+  <div class="container" style="padding-top:2rem">
+    <div class="section-title">Coefficients Banque PT 2026</div>
+    <p class="section-sub">Épreuves écrites — concentre-toi sur les épreuves à fort coefficient</p>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:2rem">
+      <table class="coeff-table">
+        <thead><tr><th>Épreuve</th><th>Contenu</th><th>Arts & Métiers</th><th>CCINP</th><th>Mines-Télécom</th></tr></thead>
+        <tbody>
+          <tr><td>Maths A</td><td>Algèbre linéaire + Probabilités</td><td class="coeff-num coeff-high">5</td><td class="coeff-num coeff-high">6</td><td class="coeff-num">4</td></tr>
+          <tr><td>Maths B</td><td>Géométrie + Algèbre</td><td class="coeff-num coeff-high">5</td><td class="coeff-num coeff-high">6</td><td class="coeff-num">4</td></tr>
+          <tr><td>Maths C</td><td>Analyse</td><td class="coeff-num">3</td><td class="coeff-num">4</td><td class="coeff-num">—</td></tr>
+          <tr><td>Physique A</td><td>Physique générale (élec, mécanique, optique)</td><td class="coeff-num coeff-high">5</td><td class="coeff-num coeff-high">5</td><td class="coeff-num coeff-high">5</td></tr>
+          <tr><td>Physique B Thermo</td><td>Thermodynamique</td><td class="coeff-num">3</td><td class="coeff-num">3</td><td class="coeff-num">3</td></tr>
+          <tr><td>Physique B Chimie</td><td>Chimie générale</td><td class="coeff-num">3</td><td class="coeff-num">3</td><td class="coeff-num">3</td></tr>
+          <tr><td>SI A</td><td>Sciences industrielles (systèmes complexes)</td><td class="coeff-num coeff-high">5</td><td class="coeff-num coeff-high">5</td><td class="coeff-num coeff-high">5</td></tr>
+          <tr><td>SI C</td><td>Objet industriel récent</td><td class="coeff-num">3</td><td class="coeff-num">3</td><td class="coeff-num">3</td></tr>
+          <tr><td>Info / Modélisation</td><td>Python + modélisation physique</td><td class="coeff-num">3</td><td class="coeff-num">4</td><td class="coeff-num">4</td></tr>
+          <tr><td>Français A</td><td>Dissertation</td><td class="coeff-num coeff-high">6</td><td class="coeff-num coeff-high">6</td><td class="coeff-num">4</td></tr>
+          <tr><td>Français B</td><td>Résumé + questions</td><td class="coeff-num">4</td><td class="coeff-num">—</td><td class="coeff-num">—</td></tr>
+          <tr><td>Langue vivante</td><td>LV1</td><td class="coeff-num">2</td><td class="coeff-num">4</td><td class="coeff-num">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tombera-section">
+      <div class="tombera-title" style="font-size:14px">Stratégie de points selon les écrits</div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.8">
+        <strong style="color:var(--text)">Arts & Métiers / CCINP :</strong> Maths A+B + Français représentent &gt;40% du total. Le français compte autant que les maths — ne fais pas l'impasse.<br>
+        <strong style="color:var(--text)">Mines-Télécom :</strong> Physique A et SI A à coeff 5 chacun — ce sont les épreuves les plus rentables.<br>
+        <strong style="color:var(--text)">Conseil :</strong> Avec 3 semaines, privilégie les épreuves où tu peux gagner le plus de points. Commence par réviser là où tu es déjà à 50% : tu passes plus vite à 70%.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====================== DATA ======================
+const MATIERES = [
+  {
+    id: 'mathsA', nom: 'Maths A — Algèbre + Probabilités', color: '#5b7cfa', coeff: 'Coeff 5-6',
+    priority: 'critical',
+    chapitres: [
+      { id: 'mA1', nom: 'Algèbre linéaire : réduction, diagonalisation', freq: 3 },
+      { id: 'mA2', nom: 'Variables aléatoires discrètes', freq: 3 },
+      { id: 'mA3', nom: 'Variables aléatoires continues (loi normale)', freq: 3 },
+      { id: 'mA4', nom: 'Chaînes de Markov', freq: 3 },
+      { id: 'mA5', nom: 'Espaces préhilbertiens / matrices symétriques', freq: 2 },
+      { id: 'mA6', nom: 'Déterminants et calcul matriciel', freq: 2 },
+      { id: 'mA7', nom: 'Polynômes et fractions rationnelles', freq: 1 },
+    ]
+  },
+  {
+    id: 'mathsB', nom: 'Maths B — Géométrie + Algèbre', color: '#7b9bff', coeff: 'Coeff 5-6',
+    priority: 'critical',
+    chapitres: [
+      { id: 'mB1', nom: 'Espaces euclidiens, isométries', freq: 3 },
+      { id: 'mB2', nom: 'Coniques et quadriques', freq: 3 },
+      { id: 'mB3', nom: 'Géométrie affine dans le plan et l\'espace', freq: 2 },
+      { id: 'mB4', nom: 'Sous-espaces stables, trigonalisation', freq: 2 },
+      { id: 'mB5', nom: 'Courbes paramétrées (plan)', freq: 2 },
+    ]
+  },
+  {
+    id: 'mathsC', nom: 'Maths C — Analyse', color: '#4ecb71', coeff: 'Coeff 3-4',
+    priority: 'high',
+    chapitres: [
+      { id: 'mC1', nom: 'Séries entières, rayon de convergence', freq: 3 },
+      { id: 'mC2', nom: 'Intégrales à paramètre (dérivation, convergence)', freq: 3 },
+      { id: 'mC3', nom: 'Équations différentielles (ordre 1 et 2)', freq: 3 },
+      { id: 'mC4', nom: 'Fonctions de plusieurs variables, gradient', freq: 2 },
+      { id: 'mC5', nom: 'Séries numériques (convergence, nature)', freq: 2 },
+      { id: 'mC6', nom: 'Développements limités, équivalents', freq: 2 },
+    ]
+  },
+  {
+    id: 'physA', nom: 'Physique A — Physique générale', color: '#3dd6c8', coeff: 'Coeff 5',
+    priority: 'critical',
+    chapitres: [
+      { id: 'pA1', nom: 'Électrocinétique — régimes transitoires, filtres', freq: 3 },
+      { id: 'pA2', nom: 'SLCI — fonctions de transfert, stabilité', freq: 3 },
+      { id: 'pA3', nom: 'Mécanique des fluides — Bernoulli, écoulements', freq: 3 },
+      { id: 'pA4', nom: 'Optique géométrique et ondulatoire', freq: 2 },
+      { id: 'pA5', nom: 'Mécanique du solide — dynamique, moments', freq: 2 },
+      { id: 'pA6', nom: 'Oscillateurs, résonance', freq: 2 },
+    ]
+  },
+  {
+    id: 'physB', nom: 'Physique B — Thermo + Chimie', color: '#a87cff', coeff: 'Coeff 3+3',
+    priority: 'high',
+    chapitres: [
+      { id: 'pB1', nom: 'Machines thermiques dithermes (cycles Carnot, Rankine)', freq: 3 },
+      { id: 'pB2', nom: '1er et 2e principes — applications', freq: 3 },
+      { id: 'pB3', nom: 'Cinétique chimique — lois de vitesse, Arrhénius', freq: 3 },
+      { id: 'pB4', nom: 'Thermochimie — enthalpie, entropie, énergie de Gibbs', freq: 3 },
+      { id: 'pB5', nom: 'Électrochimie — piles, électrolyse', freq: 2 },
+      { id: 'pB6', nom: 'Cristallographie', freq: 2 },
+      { id: 'pB7', nom: 'Titrages — dosages, pH', freq: 2 },
+    ]
+  },
+  {
+    id: 'si', nom: 'SI A + SI C — Sciences industrielles', color: '#ff8c42', coeff: 'Coeff 5+3',
+    priority: 'critical',
+    chapitres: [
+      { id: 'si1', nom: 'Modélisation des systèmes asservis (SLCI)', freq: 3 },
+      { id: 'si2', nom: 'Motorisation électrique — DC, BLDC, pas à pas', freq: 3 },
+      { id: 'si3', nom: 'Cinématique et statique du solide rigide', freq: 3 },
+      { id: 'si4', nom: 'Analyse fonctionnelle et structurelle', freq: 2 },
+      { id: 'si5', nom: 'Résistance des matériaux (RDM légère)', freq: 2 },
+      { id: 'si6', nom: 'Systèmes numériques — codage, logique', freq: 1 },
+    ]
+  },
+  {
+    id: 'info', nom: 'Info / Modélisation physique', color: '#4ecb71', coeff: 'Coeff 3-4',
+    priority: 'high',
+    chapitres: [
+      { id: 'in1', nom: 'Python — tableaux numpy, tracés matplotlib', freq: 3 },
+      { id: 'in2', nom: 'Algorithmes de résolution numérique (Euler, RK)', freq: 3 },
+      { id: 'in3', nom: 'Modélisation SLCI en Python', freq: 3 },
+      { id: 'in4', nom: 'Traitement du signal, FFT', freq: 2 },
+      { id: 'in5', nom: 'Régression, moindres carrés', freq: 2 },
+      { id: 'in6', nom: 'Structures de données (listes, dictionnaires)', freq: 1 },
+    ]
+  },
+  {
+    id: 'francais', nom: 'Français (dissertation + résumé)', color: '#ff5a5a', coeff: 'Coeff 4-6',
+    priority: 'high',
+    chapitres: [
+      { id: 'fr1', nom: 'Dissertation — construction du plan, argumentation', freq: 3 },
+      { id: 'fr2', nom: 'Résumé de texte — densification, reformulation', freq: 3 },
+      { id: 'fr3', nom: 'Œuvres au programme 2026 (à vérifier)', freq: 3 },
+      { id: 'fr4', nom: 'Vocabulaire philosophique et scientifique', freq: 2 },
+    ]
+  }
+];
+
+// PLANNING DATA
+const PLANNING = [
+  {
+    sem: 1, titre: 'Semaine 1 — Fondamentaux prioritaires', dates: '7–11 avril',
+    color: '#5b7cfa', badge: 'Priorité maximale', badgeColor: 'rgba(91,124,250,0.15)',
+    jours: [
+      { jour: 'Lun 7 avr', tasks: [
+        { type: 'maths', label: 'Maths A — Algèbre linéaire & diagonalisation' },
+        { type: 'physique', label: 'Physique A — Électrocinétique régimes transitoires' },
+        { type: 'annales', label: 'Annale Maths A 2022 (2h)' }
+      ], detail: 'Matin : révision cours algèbre linéaire (réduction, diagonalisation, matrices symétriques). Après-midi : électrocinétique PT (RC, RL, RLC). Soir : annale Maths A 2022, corriger sans regarder les corrections.' },
+      { jour: 'Mar 8 avr', tasks: [
+        { type: 'maths', label: 'Maths A — Probabilités (VA discrètes + Markov)' },
+        { type: 'si', label: 'SI A — Modélisation SLCI (diagrammes de Bode)' },
+        { type: 'info', label: 'Python — Résolution numérique (Euler)' }
+      ], detail: 'Matin : probabilités discrètes, espérance, variance, loi de Poisson, Markov. Après-midi : SLCI, fréquences propres, marges de gain/phase. Soir : Python — implémenter Euler pour une EDO.' },
+      { jour: 'Mer 9 avr', tasks: [
+        { type: 'maths', label: 'Maths C — Séries entières et rayon de convergence' },
+        { type: 'physique', label: 'Physique B Thermo — Machines dithermes (Carnot, Rankine)' },
+        { type: 'annales', label: 'Annale Physique B Thermo 2024' }
+      ], detail: 'Matin : séries entières (Abel, calcul de rayon, développement des fonctions usuelles). Après-midi : 1er et 2e principes appliqués aux cycles thermodynamiques. Soir : annale thermo 2024 (pompe à chaleur).' },
+      { jour: 'Jeu 10 avr', tasks: [
+        { type: 'maths', label: 'Maths B — Espaces euclidiens & isométries' },
+        { type: 'chimie', label: 'Physique B Chimie — Cinétique chimique + Arrhénius' },
+        { type: 'si', label: 'SI A — Motorisation électrique' }
+      ], detail: 'Matin : espaces préhilbertiens, Gram-Schmidt, matrices orthogonales. Après-midi : cinétique chimique, lois de vitesse, facteur d\'Arrhénius, suivi temporel. Soir : moteurs DC, BLDC, couple/vitesse.' },
+      { jour: 'Ven 11 avr', tasks: [
+        { type: 'maths', label: 'Maths C — Intégrales à paramètre' },
+        { type: 'physique', label: 'Physique A — SLCI complet (stabilité, correcteurs)' },
+        { type: 'annales', label: 'Annale SI A 2023 (2h)' }
+      ], detail: 'Matin : intégrales à paramètre, dérivation sous le signe ∫, convergence. Après-midi : révision SLCI + SI A (correcteur P, PI, PID). Soir : annale SI A 2023.' },
+    ]
+  },
+  {
+    sem: 2, titre: 'Semaine 2 — Consolidation + premières annales complètes', dates: '14–18 avril',
+    color: '#f5c842', badge: 'Annales + Renforcement', badgeColor: 'rgba(245,200,66,0.12)',
+    jours: [
+      { jour: 'Lun 14 avr', tasks: [
+        { type: 'maths', label: 'Maths A — VA continues + loi normale' },
+        { type: 'chimie', label: 'Physique B Chimie — Thermochimie (Hess, Gibbs)' },
+        { type: 'annales', label: 'Annale Maths A 2023 (conditions réelles)' }
+      ], detail: 'Matin : variables aléatoires continues, densités, espérance, variance, loi normale. Après-midi : thermochimie (enthalpie de réaction, Hess, ΔG et spontanéité). Soir : Maths A 2023 chronométré 4h.' },
+      { jour: 'Mar 15 avr', tasks: [
+        { type: 'maths', label: 'Maths B — Coniques et quadriques' },
+        { type: 'physique', label: 'Physique A — Mécanique des fluides (Bernoulli)' },
+        { type: 'info', label: 'Python — Modélisation SLCI + matplotlib' }
+      ], detail: 'Matin : équations de coniques en coordonnées cartésiennes, intersection, tangentes. Après-midi : fluides parfaits, équation de Bernoulli, applications (venturi, Pitot). Soir : Python SLCI complet.' },
+      { jour: 'Mer 16 avr', tasks: [
+        { type: 'annales', label: 'Annale Physique A 2023 — 4h en conditions réelles' },
+        { type: 'francais', label: 'Français — révision méthode dissertation' }
+      ], detail: 'Journée annales physique. Traiter le sujet 2023 en intégralité (4h), puis correction rigoureuse. Le soir : travail sur la méthode de dissertation, plan en 2h.' },
+      { jour: 'Jeu 17 avr', tasks: [
+        { type: 'maths', label: 'Maths C — EDO (ordre 1 et 2, variation de la constante)' },
+        { type: 'chimie', label: 'Physique B Chimie — Électrochimie + pile' },
+        { type: 'si', label: 'SI C — Analyse objet industriel' }
+      ], detail: 'Matin : EDO d\'ordre 2 à coefficients constants (solutions homogène + particulière, var. de constante). Après-midi : électrochimie (potentiel de Nernst, piles, électrolyse). Soir : SI C, lecture et analyse de systèmes.' },
+      { jour: 'Ven 18 avr', tasks: [
+        { type: 'maths', label: 'Maths B — Courbes paramétrées + sous-espaces stables' },
+        { type: 'physique', label: 'Physique B Thermo — 1er/2e principes approfondis' },
+        { type: 'annales', label: 'Annale Maths B 2024 (2h)' }
+      ], detail: 'Matin : étude des courbes paramétrées (tangentes, courbure, points particuliers). Après-midi : applications avancées des principes (entropie, exergie). Soir : Maths B 2024.' },
+    ]
+  },
+  {
+    sem: 3, titre: 'Semaine 3 — Sprint final + concours blancs', dates: '21–26 avril',
+    color: '#ff5a5a', badge: '🔥 Sprint final', badgeColor: 'rgba(255,90,90,0.12)',
+    jours: [
+      { jour: 'Lun 21 avr', tasks: [
+        { type: 'annales', label: 'CONCOURS BLANC — Maths A+B (8h, conditions réelles)' },
+        { type: 'francais', label: 'Correction le soir + points faibles identifiés' }
+      ], detail: 'Journée concours blanc Maths. Matin : Maths A 2025 en 4h. Après-midi : Maths B 2025 en 4h. Le soir : correction rigoureuse et liste des points à retravailler.' },
+      { jour: 'Mar 22 avr', tasks: [
+        { type: 'maths', label: 'Maths A/B — Retravailler les points faibles du concours blanc' },
+        { type: 'info', label: 'Info / Modélisation — Annale 2025' },
+        { type: 'chimie', label: 'Chimie — Cristallographie + titrages' }
+      ], detail: 'Matin : retravailler exactement les questions ratées du concours blanc. Après-midi : modélisation 2025 en conditions chronomètre. Soir : cristallographie rapide.' },
+      { jour: 'Mer 23 avr', tasks: [
+        { type: 'annales', label: 'CONCOURS BLANC — Physique A + SI A (8h)' }
+      ], detail: 'Journée concours blanc Physique + SI. Physique A 2024 le matin (4h), SI A 2024 l\'après-midi (4h). Correction le soir.' },
+      { jour: 'Jeu 24 avr', tasks: [
+        { type: 'maths', label: 'Maths C — Révision séries, EDO, intégrales (points faibles)' },
+        { type: 'physique', label: 'Physique B — Lecture et révision des thèmes récurrents' },
+        { type: 'francais', label: 'Français — 1 dissertation chronométrée (3h)' }
+      ], detail: 'Dernière journée de révision active. Matin : Maths C uniquement sur tes points faibles (identifiés au concours blanc). Après-midi : relecture fiches thermo + chimie. Soir : dissertation chronométrée.' },
+      { jour: 'Ven 25 avr', tasks: [
+        { type: 'info', label: 'Révision légère Python — revoir les algorithmes clés' },
+        { type: 'physique', label: 'Révision légère — fiches formules physique' },
+        { type: 'maths', label: 'Révision légère — fiches formules maths' }
+      ], detail: 'Journée LÉGÈRE. Pas de nouveaux sujets. Uniquement relecture de tes fiches. Mange bien, dors tôt (22h au plus tard). Prépare ta trousse et tout ton matériel pour demain.' },
+      { jour: 'Dim 26 avr', tasks: [
+        { type: 'annales', label: '🎯 Concours Banque PT — 27 avril 8h00. Bonne chance !' }
+      ], detail: 'Jour J demain. Aujourd\'hui : zéro révision intense. Balade, détente, repas équilibré. Relis tes formules une dernière fois à 16h maximum. Dors avant 22h.' },
+    ]
+  }
+];
+
+// ANALYSE DATA
+const ANALYSE_DATA = {
+  mathsA: [
+    { nom: 'Algèbre linéaire / réduction', n: 10, max: 10 },
+    { nom: 'Variables aléatoires discrètes', n: 10, max: 10 },
+    { nom: 'Chaînes de Markov', n: 8, max: 10 },
+    { nom: 'VA continues / loi normale', n: 8, max: 10 },
+    { nom: 'Espaces préhilbertiens', n: 6, max: 10 },
+    { nom: 'Polynômes et algèbre', n: 4, max: 10 },
+  ],
+  mathsB: [
+    { nom: 'Espaces euclidiens / isométries', n: 9, max: 10 },
+    { nom: 'Coniques / quadriques', n: 8, max: 10 },
+    { nom: 'Géométrie affine', n: 7, max: 10 },
+    { nom: 'Sous-espaces stables', n: 6, max: 10 },
+    { nom: 'Courbes paramétrées', n: 5, max: 10 },
+  ],
+  mathsC: [
+    { nom: 'Séries entières', n: 9, max: 10 },
+    { nom: 'Intégrales à paramètre', n: 9, max: 10 },
+    { nom: 'Équations différentielles', n: 8, max: 10 },
+    { nom: 'Fonctions de plusieurs variables', n: 5, max: 10 },
+    { nom: 'DL et équivalents', n: 7, max: 10 },
+  ],
+  physA: [
+    { nom: 'Électrocinétique / filtres', n: 10, max: 10 },
+    { nom: 'SLCI (Bode, stabilité)', n: 10, max: 10 },
+    { nom: 'Mécanique des fluides', n: 8, max: 10 },
+    { nom: 'Optique (interférences, diffraction)', n: 6, max: 10 },
+    { nom: 'Mécanique du solide', n: 5, max: 10 },
+    { nom: 'Résonance / oscillateurs', n: 7, max: 10 },
+  ],
+  physB: [
+    { nom: 'Machines thermiques / cycles', n: 10, max: 10 },
+    { nom: 'Cinétique chimique', n: 9, max: 10 },
+    { nom: 'Thermochimie (ΔH, ΔG)', n: 9, max: 10 },
+    { nom: 'Électrochimie', n: 7, max: 10 },
+    { nom: 'Cristallographie', n: 5, max: 10 },
+    { nom: 'Titrages / dosages', n: 6, max: 10 },
+  ],
+  si: [
+    { nom: 'SLCI modélisation SI', n: 10, max: 10 },
+    { nom: 'Motorisation électrique', n: 9, max: 10 },
+    { nom: 'Cinématique / statique solide', n: 8, max: 10 },
+    { nom: 'Python modélisation physique', n: 9, max: 10 },
+    { nom: 'Analyse fonctionnelle', n: 7, max: 10 },
+  ]
+};
+
+// STATE
+let state = JSON.parse(localStorage.getItem('banquept2026') || '{"chapitres":{},"tasks":{}}');
+function save() { localStorage.setItem('banquept2026', JSON.stringify(state)); }
+
+// COUNTDOWN
+function updateCountdown() {
+  const target = new Date('2026-04-27T08:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    document.getElementById('cd-j').textContent = '0';
+    document.getElementById('cd-h').textContent = '00';
+    document.getElementById('cd-m').textContent = '00';
+    document.getElementById('cd-s').textContent = '00';
+    return;
+  }
+  const j = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-j').textContent = j;
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  document.getElementById('nav-days').textContent = j;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// PAGES
+function showPage(p) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(x => x.classList.remove('active'));
+  document.getElementById('page-' + p).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// CHAPITRES
+function toggleChapitre(id) {
+  state.chapitres[id] = !state.chapitres[id];
+  save();
+  renderAll();
+}
+
+function renderChapitres() {
+  const container = document.getElementById('chapitres-container');
+  container.innerHTML = '';
+  MATIERES.forEach(mat => {
+    const done = mat.chapitres.filter(c => state.chapitres[c.id]).length;
+    const pct = Math.round(done / mat.chapitres.length * 100);
+    const div = document.createElement('div');
+    div.className = 'matiere-card';
+    const badge = mat.priority === 'critical' ? '<span class="mat-badge badge-critical">Priorité absolue</span>' :
+                  mat.priority === 'high' ? '<span class="mat-badge badge-high">Priorité haute</span>' :
+                  '<span class="mat-badge badge-medium">Standard</span>';
+    const stars = c => c.freq === 3 ? '<span class="freq-stars" style="color:var(--gold)">★★★</span>' :
+                       c.freq === 2 ? '<span class="freq-stars" style="color:var(--orange)">★★</span>' :
+                       '<span class="freq-stars" style="color:var(--text3)">★</span>';
+    div.innerHTML = `
+      <div class="mat-header">
+        <div>
+          <div class="mat-title">${mat.nom}</div>
+          <div class="mat-coeff">${mat.coeff}</div>
+        </div>
+        <div class="mat-pct" style="color:${mat.color}">${pct}%</div>
+      </div>
+      ${badge}
+      <div class="prog-bar-container"><div class="prog-bar" style="width:${pct}%;background:${mat.color}"></div></div>
+      <div class="prog-bar-label"><span>${done}/${mat.chapitres.length} chapitres</span></div>
+      <div class="chapitres-list">
+        ${mat.chapitres.map(c => `
+          <div class="chapitre-item" onclick="toggleChapitre('${c.id}')">
+            <div class="chapitre-check ${state.chapitres[c.id] ? 'done' : ''}"></div>
+            <div class="chapitre-name ${state.chapitres[c.id] ? 'done' : ''}">${c.nom}</div>
+            ${stars(c)}
+          </div>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// PROGRESS BARS
+function renderProgressBars() {
+  const bars = document.getElementById('prog-bars');
+  const colors = { mathsA:'#5b7cfa', mathsB:'#7b9bff', mathsC:'#4ecb71', physA:'#3dd6c8', physB:'#a87cff', si:'#ff8c42', info:'#4ecb71', francais:'#ff5a5a' };
+  bars.innerHTML = '';
+  let totalDone = 0, totalAll = 0;
+  MATIERES.forEach(mat => {
+    const done = mat.chapitres.filter(c => state.chapitres[c.id]).length;
+    const total = mat.chapitres.length;
+    const pct = total ? Math.round(done/total*100) : 0;
+    totalDone += done; totalAll += total;
+    bars.innerHTML += `
+      <div class="prog-bar-label"><span style="color:${colors[mat.id]||'#aaa'}">${mat.nom.split(' — ')[0]}</span><span>${pct}%</span></div>
+      <div class="prog-bar-container"><div class="prog-bar" style="width:${pct}%;background:${colors[mat.id]||'#aaa'}"></div></div>
+    `;
+  });
+  const gPct = totalAll ? Math.round(totalDone/totalAll*100) : 0;
+  document.getElementById('prog-global-pct').textContent = gPct + '%';
+  document.getElementById('done-count').textContent = totalDone;
+  document.getElementById('total-count').textContent = totalAll;
+  document.getElementById('global-pct').textContent = gPct;
+}
+
+// PLANNING RENDER
+function renderPlanning() {
+  const container = document.getElementById('planning-container');
+  container.innerHTML = '';
+  PLANNING.forEach(sem => {
+    const block = document.createElement('div');
+    block.className = 'semaine-block';
+    const joursHTML = sem.jours.map((j, ji) => {
+      const tasksHTML = j.tasks.map((t, ti) => {
+        const tid = `t-${sem.sem}-${ji}-${ti}`;
+        const done = state.tasks[tid];
+        return `<div class="task-pill ${t.type} ${done ? 'done-task' : ''}" onclick="toggleTask('${tid}', this)">
+          <div class="task-check ${done ? 'checked' : ''}"></div>${t.label}
+        </div>`;
+      }).join('');
+      return `<div class="jour-row">
+        <div class="jour-label">${j.jour}</div>
+        <div class="jour-content">
+          <div class="jour-tasks">${tasksHTML}</div>
+          <div class="jour-detail" id="detail-${sem.sem}-${ji}">
+            <div class="detail-block" style="margin-top:8px">${j.detail}</div>
+          </div>
+          <div style="margin-top:6px;font-size:11px;color:var(--text3);cursor:pointer" onclick="toggleDetail(${sem.sem}, ${ji})">
+            <span id="chevron-${sem.sem}-${ji}">▾</span> détail de la journée
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    block.innerHTML = `
+      <div class="semaine-header">
+        <div>
+          <div class="semaine-title">${sem.titre}</div>
+          <div class="semaine-dates">${sem.dates}</div>
+        </div>
+        <span class="semaine-badge" style="background:${sem.badgeColor};color:${sem.color}">${sem.badge}</span>
+      </div>
+      <div class="semaine-body">${joursHTML}</div>
+    `;
+    container.appendChild(block);
+  });
+  updateTodayStats();
+}
+
+function toggleTask(tid, el) {
+  state.tasks[tid] = !state.tasks[tid];
+  save();
+  el.classList.toggle('done-task', state.tasks[tid]);
+  el.querySelector('.task-check').classList.toggle('checked', state.tasks[tid]);
+  updateTodayStats();
+}
+
+function toggleDetail(sem, ji) {
+  const el = document.getElementById(`detail-${sem}-${ji}`);
+  const ch = document.getElementById(`chevron-${sem}-${ji}`);
+  const open = el.style.display === 'block';
+  el.style.display = open ? 'none' : 'block';
+  ch.textContent = open ? '▾' : '▴';
+}
+
+function updateTodayStats() {
+  // Count all tasks across planning
+  let total = 0, done = 0;
+  PLANNING.forEach((sem, si) => {
+    sem.jours.forEach((j, ji) => {
+      j.tasks.forEach((t, ti) => {
+        total++;
+        if (state.tasks[`t-${sem.sem}-${ji}-${ti}`]) done++;
+      });
+    });
+  });
+  document.getElementById('today-done').textContent = done;
+  document.getElementById('today-total').textContent = total;
+}
+
+// ANALYSE
+function renderAnalyse() {
+  Object.keys(ANALYSE_DATA).forEach(key => {
+    const el = document.getElementById('analyse-' + key);
+    if (!el) return;
+    const data = ANALYSE_DATA[key];
+    el.innerHTML = data.map(d => {
+      const pct = Math.round(d.n / d.max * 100);
+      const color = pct >= 90 ? '#ff5a5a' : pct >= 70 ? '#f5c842' : '#4ecb71';
+      return `<div class="theme-row">
+        <div class="theme-name" style="font-size:12px">${d.nom}</div>
+        <div class="theme-bar-wrap"><div class="theme-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+        <div class="theme-count">${d.n}/10</div>
+      </div>`;
+    }).join('');
+  });
+}
+
+function resetAll() {
+  if (confirm('Remettre toute la progression à zéro ?')) {
+    state = { chapitres: {}, tasks: {} };
+    save();
+    renderAll();
+  }
+}
+
+function renderAll() {
+  renderChapitres();
+  renderProgressBars();
+  renderPlanning();
+  renderAnalyse();
+}
+
+renderAll();
+</script>
+</body>
+</html>
